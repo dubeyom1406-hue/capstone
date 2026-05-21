@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Academix</title>
+    
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/student_dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body class="student-srms-shell">
+
+    <!-- Premium Animated Background Blobs -->
+    <div class="bg-blob-container">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+    </div>
+
+    <!-- Main Glassmorphic Application Shell -->
+    <div class="app-container">
+        
+        <!-- Mobile Sidebar Overlay -->
+        <div class="sidebar-overlay" onclick="toggleMobileSidebar()"></div>
+
+        <!-- Left Sidebar Section -->
+        <aside class="sidebar collapsed">
+            <div class="sidebar-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="active" id="nav-home">
+                    <a href="#" onclick="switchTab('home'); return false;">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li id="nav-result">
+                    <a href="#" onclick="switchTab('result'); return false;">
+                        <i class="fa-solid fa-square-poll-vertical"></i>
+                        <span>Result</span>
+                    </a>
+                </li>
+                <li id="nav-course">
+                    <a href="#" onclick="switchTab('course'); return false;">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>My Course</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="openStudentProfileModal(); return false;">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                
+                <!-- Logout aligned at the bottom -->
+                <li style="margin-top: auto;">
+                    <a href="#" onclick="handleStudentLogout(); return false;">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Top Header Bar -->
+            <div class="dashboard-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()"><i class="fa-solid fa-bars"></i></button>
+                    <h1 id="welcome-text">Student Dashboard</h1>
+                </div>
+                <div class="header-actions">
+                    <!-- Real-time sync indicator -->
+                    <div id="sync-indicator" class="header-btn" style="width: auto; padding: 0 14px; gap: 8px; font-size: 12px; font-weight: 600; border-radius: 12px; display: flex; align-items: center; background: rgba(99, 102, 241, 0.05); border: 1px solid rgba(99, 102, 241, 0.15); color: var(--accent);">
+                        <span id="sync-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; animation: pulse 1.5s infinite;"></span>
+                        <span id="sync-text">Connected</span>
+                    </div>
+                    <div class="header-btn" title="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <div class="header-btn" title="Notifications">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <div class="profile-avatar" id="top-bar-avatar" style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid #ffffff; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.08); cursor: pointer;" onclick="openStudentProfileModal()">{{ student.name[0] }}</div>
+                </div>
+            </div>
+
+            <!-- ═══════════════ HOME PANEL ═══════════════ -->
+            <div class="dashboard-panel active" id="panel-home">
+
+                <!-- Live Ticker -->
+                <div class="news-ticker-bar">
+                    <span class="ticker-label">🔴 LIVE</span>
+                    <div class="ticker-track">
+                        <div class="ticker-content">
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Term 2 Examinations begin June 10, 2026</span>
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Annual Science Fair registrations now open — submit by May 30</span>
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Inter-School Sports Day: July 5, 2026 at Central Ground</span>
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Library hours extended: Mon–Fri 7 AM – 8 PM</span>
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Scholarship applications for 2026–27 are now live on the portal</span>
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Parent-Teacher Meeting: Saturday, May 25, 2026</span>
+                            <!-- duplicate for seamless loop -->
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Term 2 Examinations begin June 10, 2026</span>
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Annual Science Fair registrations now open — submit by May 30</span>
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Inter-School Sports Day: July 5, 2026 at Central Ground</span>
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Library hours extended: Mon–Fri 7 AM – 8 PM</span>
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Scholarship applications for 2026–27 are now live on the portal</span>
+                            <span class="ticker-item"><i class="fa-solid fa-circle-dot"></i> Parent-Teacher Meeting: Saturday, May 25, 2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Welcome Hero -->
+                <div class="welcome-hero">
+                    <div class="welcome-text">
+                        <h2>Welcome back, <span id="hero-student-name">{{ student.name.split()[0] }}</span>! 👋</h2>
+                        <p>Great to see you. Here's your academic snapshot for today.</p>
+                        <div class="class-badge" id="hero-class-badge">
+                            <i class="fa-solid fa-school"></i> {{ student.class_name }} &nbsp;|&nbsp; Roll: <span id="hero-roll-number">{{ student.roll_number }}</span>
+                        </div>
+                    </div>
+                    <div class="welcome-big-avatar" id="hero-student-avatar">{{ student.name[0] }}</div>
+                </div>
+
+                <!-- Quick Stats Computation -->
+                {% set marks_list = student.marks.values() | list %}
+                {% set total_subjects = marks_list | length %}
+                {% set obtained_sum = student.marks.values() | sum %}
+                {% set raw_avg = obtained_sum / total_subjects if total_subjects > 0 else 0 %}
+                {% set average_score = raw_avg | round(1) %}
+                {% set fail_ns = namespace(count=0) %}
+                {% for sub, val in student.marks.items() %}{% if val < 33 %}{% set fail_ns.count = fail_ns.count + 1 %}{% endif %}{% endfor %}
+                {% set status = "PASS" if (average_score >= 40 and fail_ns.count == 0) else "FAIL" %}
+
+                <!-- Home Quick Stats Display -->
+                <div class="home-stats-row">
+                    <div class="h-stat">
+                        <div class="h-stat-icon purple">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <div class="h-stat-lbl">Enrolled Courses</div>
+                            <div class="h-stat-val" id="home-stat-enrolled">{{ total_subjects }}</div>
+                        </div>
+                    </div>
+                    <div class="h-stat">
+                        <div class="h-stat-icon indigo">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <div class="h-stat-lbl">Total Obtained</div>
+                            <div class="h-stat-val" id="home-stat-obtained">{{ obtained_sum }} / {{ total_subjects * 100 }}</div>
+                        </div>
+                    </div>
+                    <div class="h-stat">
+                        <div class="h-stat-icon amber">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <div class="h-stat-lbl">Class Average</div>
+                            <div class="h-stat-val" id="home-stat-average">{{ average_score }}%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Bar Chart -->
+                <div class="att-chart-card">
+                    <div class="ch-head">
+                        <h3><i class="fa-solid fa-chart-bar" style="color:var(--accent);margin-right:8px;"></i>Monthly Attendance (2025–26)</h3>
+                        <div class="att-legend">
+                            <div class="att-leg-item"><div class="att-leg-dot" style="background:var(--accent);"></div>Present</div>
+                            <div class="att-leg-item"><div class="att-leg-dot" style="background:rgba(99, 102, 241, 0.2);"></div>Absent</div>
+                        </div>
+                    </div>
+                    <div style="position:relative;height:250px;">
+                        <canvas id="attendanceBarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Schedule + Quote -->
+                <div class="home-bottom-row">
+                    <div class="schedule-card">
+                        <h4><i class="fa-regular fa-clock" style="color:var(--accent);"></i> Today's Class Schedule</h4>
+                        <div class="sch-item math" onclick="switchTab('course'); openStudentCourseWorkspace('Mathematics', '#6366f1', '#3b82f6', 'MAT-101', 'fa-square-root-variable', 'Dr. Amit Patel', 'Room 204')">
+                            <div class="sch-icon-wrapper"><i class="fa-solid fa-calculator"></i></div>
+                            <div class="sch-time">8:00 AM</div>
+                            <div style="margin-left: 4px;">
+                                <div class="sch-sub">Mathematics</div>
+                                <div class="sch-tch">Dr. Amit Patel · Room 204</div>
+                            </div>
+                            <div class="sch-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                        </div>
+                        <div class="sch-item english" onclick="switchTab('course'); openStudentCourseWorkspace('English', '#f59e0b', '#d97706', 'ENG-103', 'fa-pen-nib', 'Mrs. Priya Sen', 'Room 108')">
+                            <div class="sch-icon-wrapper"><i class="fa-solid fa-feather-pointed"></i></div>
+                            <div class="sch-time">9:30 AM</div>
+                            <div style="margin-left: 4px;">
+                                <div class="sch-sub">English Literature</div>
+                                <div class="sch-tch">Mrs. Priya Sen · Room 108</div>
+                            </div>
+                            <div class="sch-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                        </div>
+                        <div class="sch-item science" onclick="switchTab('course'); openStudentCourseWorkspace('Science', '#10b981', '#059669', 'SCI-102', 'fa-flask', 'Prof. Neha Sharma', 'Lab 3')">
+                            <div class="sch-icon-wrapper"><i class="fa-solid fa-flask-vial"></i></div>
+                            <div class="sch-time">11:00 AM</div>
+                            <div style="margin-left: 4px;">
+                                <div class="sch-sub">Science / Physics</div>
+                                <div class="sch-tch">Prof. Neha Sharma · Lab 3</div>
+                            </div>
+                            <div class="sch-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                        </div>
+                        <div class="sch-item social" onclick="switchTab('course'); openStudentCourseWorkspace('Social Science', '#8b5cf6', '#ec4899', 'SST-104', 'fa-globe', 'Mr. Raj Malhotra', 'Room 302')">
+                            <div class="sch-icon-wrapper"><i class="fa-solid fa-globe"></i></div>
+                            <div class="sch-time">2:00 PM</div>
+                            <div style="margin-left: 4px;">
+                                <div class="sch-sub">Social Science</div>
+                                <div class="sch-tch">Mr. Raj Malhotra · Room 302</div>
+                            </div>
+                            <div class="sch-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                        </div>
+                    </div>
+                    <div class="quote-card">
+                        <h4><i class="fa-solid fa-star" style="color:var(--accent);"></i> Daily Inspiration</h4>
+                        <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                        <div class="quote-text" id="dailyQuote">"Education is the most powerful weapon which you can use to change the world."</div>
+                        <div class="quote-author" id="quoteAuthor">— Nelson Mandela</div>
+                        <button onclick="rotateQuote()" style="margin-top:16px;background:rgba(99, 102, 241, 0.08);border:1px solid rgba(99, 102, 241, 0.2);color:var(--accent);padding:8px 16px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;transition:all .3s;">
+                            <i class="fa-solid fa-rotate-right"></i> New Quote
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ══ TEACHER BULLETINS & ANNOUNCEMENTS BOARD ══ -->
+                <div class="bulletins-section">
+                    <div class="bulletins-header">
+                        <h3><i class="fa-solid fa-bullhorn"></i> Teacher Bulletins &amp; Announcements <span class="bulletin-count-badge" id="bulletin-count-badge">0</span></h3>
+                    </div>
+                    <div class="bulletins-grid" id="bulletins-grid">
+                        <div class="bulletins-empty">
+                            <i class="fa-solid fa-bell-slash" style="font-size:28px;opacity:0.3;display:block;margin-bottom:10px;"></i>
+                            No announcements yet. Your teacher's broadcasts will appear here.
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- end home panel -->
+
+
+            <!-- ═══════════════ RESULT PANEL ═══════════════ -->
+            <div class="dashboard-panel" id="panel-result">
+                
+                <!-- Renamed sub-header for the transcript workspace to avoid clash with global header -->
+                <div class="transcript-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <div class="dashboard-welcome">
+                        <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 700; color: var(--accent); margin: 0;">Academic Transcript</h2>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Track, analyze, and print your subject performance marks.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Transcript</button>
+                    </div>
+                </div>
+
+                <div class="student-grid">
+                    <div class="content-card">
+                        <div class="student-card-details">
+                            <div class="student-avatar-lg" id="transcript-student-avatar">{{ student.name[0] }}</div>
+                            <div class="student-info-meta">
+                                <h2 id="transcript-student-name">{{ student.name }}</h2>
+                                <p><i class="fa-solid fa-id-card"></i> Roll: <strong id="transcript-student-roll">{{ student.roll_number }}</strong> &nbsp;|&nbsp; <i class="fa-solid fa-school"></i> <strong id="transcript-student-class">{{ student.class_name }}</strong></p>
+                                <p style="margin-top:4px;color:var(--text-muted);"><i class="fa-solid fa-envelope"></i> <span id="transcript-student-email">{{ student.email }}</span></p>
+                            </div>
+                        </div>
+
+                        {% set r_list = student.marks.values() | list %}
+                        {% set r_total = r_list | length %}
+                        {% set r_sum = student.marks.values() | sum %}
+                        {% set r_max = r_total * 100 %}
+                        {% set r_avg = (r_sum / r_total) | round(1) if r_total > 0 else 0 %}
+                        {% set r_fail = namespace(c=0) %}
+                        {% for s,v in student.marks.items() %}{% if v < 33 %}{% set r_fail.c = r_fail.c+1 %}{% endif %}{% endfor %}
+                        {% set r_status = "PASS" if r_avg >= 40 and r_fail.c == 0 else "FAIL" %}
+                        {% set r_badge  = "success" if r_status == "PASS" else "danger" %}
+
+                        <div class="student-stats-row">
+                            <div class="stat-box"><div class="label">Aggregate Obtained</div><div class="value" id="result-stat-aggregate">{{ r_sum }} / {{ r_max }}</div></div>
+                            <div class="stat-box"><div class="label">Percentage Average</div><div class="value" id="result-stat-percentage">{{ r_avg }}%</div></div>
+                            <div class="stat-box"><div class="label">Passing Status</div><div class="value {{ r_badge }}" id="result-stat-status">{{ r_status }}</div></div>
+                        </div>
+
+                        <div class="content-card-header">
+                            <h2>Subject-wise Performance</h2>
+                            <span class="badge {{ r_badge }}" id="result-badge-status">Result: {{ r_status }}</span>
+                        </div>
+                        <div class="report-card-printable">
+                            <div class="report-header">
+                                <h4 style="font-family:var(--font-heading);color:var(--text-main);font-size:16px;"><i class="fa-solid fa-building-columns"></i> ACADEMIX INTERNATIONAL HIGH SCHOOL</h4>
+                                <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Primary Term Examination Record – Official Transcript</p>
+                            </div>
+                            <table class="report-table">
+                                <thead><tr><th>Subject Code</th><th>Subject Name</th><th>Max Marks</th><th>Obtained</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    {% for subject, marks in student.marks.items() %}
+                                    <tr data-subject-row="{{ subject }}">
+                                        <td><strong>{{ subject[:3]|upper }}-{{ loop.index + 100 }}</strong></td>
+                                        <td>{{ subject }}</td><td>100</td>
+                                        <td class="marks-obtained" data-subject="{{ subject }}"><strong>{{ marks }}</strong></td>
+                                        <td class="marks-status" data-subject="{{ subject }}">{% if marks >= 33 %}<span class="badge success">Pass</span>{% else %}<span class="badge danger">Fail</span>{% endif %}</td>
+                                    </tr>
+                                    {% endfor %}
+                                    <tr class="total-row">
+                                        <td>TOTALS</td><td>--</td><td id="result-total-max">{{ r_max }}</td><td id="result-total-obtained">{{ r_sum }}</td>
+                                        <td><span id="result-total-status" class="badge {{ r_badge }}">{{ r_status }}</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:28px;">
+                        <div class="content-card chart-wrapper-card" style="display:flex;flex-direction:column;justify-content:space-between;margin-bottom:0;min-height:460px;">
+                            <div class="content-card-header" style="margin-bottom:8px;"><h2>Result Visualization</h2></div>
+                            <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;">Radar distribution of score breakdown</p>
+                            <div class="chart-container" style="flex:1;display:flex;align-items:center;justify-content:center;">
+                                <canvas id="studentRadarChart"></canvas>
+                            </div>
+                            <div style="background:rgba(99, 102, 241, 0.04);padding:14px;border-radius:12px;border:1px solid rgba(99, 102, 241, 0.08);margin-top:18px;font-size:13px;color:var(--text-muted);">
+                                <i class="fa-solid fa-lightbulb" style="color:var(--warning);margin-right:6px;"></i>
+                                <strong>Pro-Tip:</strong> Ensure all outer nodes reach above the 33% threshold.
+                            </div>
+                        </div>
+                        <div class="content-card attendance-card" style="display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:0;">
+                            <div style="flex:1;">
+                                <h3 style="font-family:var(--font-heading);font-size:17px;font-weight:700;color:var(--text-main);margin-bottom:4px;"><i class="fa-solid fa-calendar-check" style="color:var(--accent);margin-right:8px;"></i>Attendance Tracker</h3>
+                                <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Active attendance rate for this session.</p>
+                                <span class="badge success" style="background:rgba(16, 185, 129, 0.08);color:var(--success);font-weight:700;">Good Standing</span>
+                            </div>
+                            <div style="position:relative;width:78px;height:78px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <svg width="78" height="78" viewBox="0 0 78 78">
+                                    <circle cx="39" cy="39" r="33" stroke="rgba(99, 102, 241, 0.1)" stroke-width="6" fill="transparent"/>
+                                    <circle cx="39" cy="39" r="33" stroke="var(--accent)" stroke-width="6" fill="transparent" stroke-dasharray="207.3" stroke-dashoffset="24.9" stroke-linecap="round"/>
+                                </svg>
+                                <div style="position:absolute;font-family:var(--font-heading);font-size:15px;font-weight:800;color:var(--text-main);">88%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- end result panel -->
+
+
+
+            <!-- ═══════════════ MY COURSE PANEL ═══════════════ -->
+            <div class="dashboard-panel" id="panel-course">
+
+                <!-- ══ VIEW 1: COURSES GRID ══ -->
+                <div id="student-courses-grid-view">
+                    <!-- Page Header -->
+                    <div class="course-page-header">
+                        <div>
+                            <h1><i class="fa-solid fa-book-open" style="color:var(--accent);margin-right:10px;"></i>My Courses</h1>
+                            <p>All your registered subjects for the current academic session.</p>
+                        </div>
+                        <span class="course-enrolled-badge" id="course-enrolled-count">
+                            <i class="fa-solid fa-layer-group"></i> {{ student.marks | length }} Courses Enrolled
+                        </span>
+                    </div>
+
+                    <!-- Course Cards Grid -->
+                    <div class="courses-grid">
+                        {% set subject_data = {
+                            'Mathematics':    {'code':'MAT-101','credits':4,'icon':'fa-square-root-variable','color1':'#6366f1','color2':'#3b82f6','instructor':'Dr. Amit Patel','title':'Professor of Mathematics','room':'Room 204','type':'Core'},
+                            'Science':        {'code':'SCI-102','credits':3,'icon':'fa-flask','color1':'#10b981','color2':'#059669','instructor':'Prof. Neha Sharma','title':'Senior Science Faculty','room':'Lab 2','type':'Core'},
+                            'English':        {'code':'ENG-103','credits':3,'icon':'fa-pen-nib','color1':'#f59e0b','color2':'#d97706','instructor':'Mrs. Priya Sen','title':'Literature Specialist','room':'Room 108','type':'Core'},
+                            'Social Science': {'code':'SST-104','credits':3,'icon':'fa-globe','color1':'#8b5cf6','color2':'#ec4899','instructor':'Mr. Raj Malhotra','title':'Social Studies Faculty','room':'Room 302','type':'Core'},
+                            'Hindi':          {'code':'HIN-105','credits':3,'icon':'fa-language','color1':'#f43f5e','color2':'#be123c','instructor':'Dr. Rajesh Kumar','title':'Hindi Language Professor','room':'Room 201','type':'Core'},
+                            'Physics':        {'code':'PHY-101','credits':4,'icon':'fa-atom','color1':'#06b6d4','color2':'#0891b2','instructor':'Prof. Vikram Seth','title':'Physics Department Head','room':'Lab 1','type':'Core'},
+                            'Chemistry':      {'code':'CHE-102','credits':3,'icon':'fa-vials','color1':'#7c3aed','color2':'#4f46e5','instructor':'Dr. Ritu Kapoor','title':'Chemistry Professor','room':'Lab 3','type':'Core'},
+                            'Computer Science':{'code':'CSC-103','credits':4,'icon':'fa-laptop-code','color1':'#4f46e5','color2':'#6366f1','instructor':'Dr. Vikas Gupta','title':'CS Department Head','room':'Lab 4','type':'Core'}
+                        } %}
+
+                        {% for subject, marks in student.marks.items() %}
+                        {% set info = subject_data.get(subject, {'code': subject[:3]|upper+'-10'+loop.index|string, 'credits':3,'icon':'fa-book','color1':'#6366f1','color2':'#8b5cf6','instructor':'Prof. Academic Mentor','title':'Faculty Member','room':'Room 101','type':'Core'}) %}
+
+                        <div class="course-card" data-course-subject="{{ subject }}" onclick="openStudentCourseWorkspace('{{ subject }}', '{{ info.color1 }}', '{{ info.color2 }}', '{{ info.code }}', '{{ info.icon }}', '{{ info.instructor }}', '{{ info.room }}')" style="cursor: pointer; transition: transform 0.25s, box-shadow 0.25s;">
+                            <!-- Plain Color Header (replaces mosaic) -->
+                            <div class="course-color-header" style="background: linear-gradient(135deg, {{ info.color1 }}, {{ info.color2 }}); height: 90px; border-radius: 16px 16px 0 0; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                                <i class="fa-solid {{ info.icon }}" style="font-size: 38px; color: rgba(255,255,255,0.25); position:absolute; right:18px; bottom:12px;"></i>
+                                <span class="course-sem-badge" style="position:absolute; top:12px; left:12px; background:rgba(255,255,255,0.2); backdrop-filter:blur(6px); color:white; font-size:11px; font-weight:700; padding:4px 12px; border-radius:8px;">Semester – II</span>
+                            </div>
+
+                            <!-- Card Body -->
+                            <div class="course-card-body">
+                                <div class="course-code">{{ info.code }} &nbsp;·&nbsp; {{ info.type }}</div>
+                                <div class="course-name">{{ subject }}</div>
+
+                                <!-- Credits + Status -->
+                                <div class="course-meta-strip">
+                                    <span class="course-meta-pill pill-credits"><i class="fa-solid fa-layer-group"></i> {{ info.credits }} Credits</span>
+                                    <span class="course-meta-pill pill-active"><i class="fa-solid fa-circle-check"></i> Active</span>
+                                    <span class="course-meta-pill pill-marks" data-course-marks-subject="{{ subject }}"><i class="fa-solid fa-star"></i> {{ marks }}/100</span>
+                                </div>
+
+                                <!-- Footer -->
+                                <div class="course-card-footer">
+                                    <div class="course-instructor">
+                                        <div class="instr-avatar" style="background:linear-gradient(135deg,{{ info.color1 }},{{ info.color2 }});">{{ info.instructor[0] }}</div>
+                                        <div>
+                                            <div class="instr-name">{{ info.instructor }}</div>
+                                            <div class="instr-title">{{ info.room }}</div>
+                                        </div>
+                                    </div>
+                                    <button class="course-menu-btn" title="Options" onclick="event.stopPropagation();">
+                                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+
+                </div><!-- end student-courses-grid-view -->
+
+
+                <!-- ══ VIEW 2: SUBJECT WORKSPACE (hidden by default) ══ -->
+                <div id="student-course-workspace-view" style="display:none; animation: fadeInUp 0.4s ease-out;">
+
+                    <!-- Back Button -->
+                    <div style="margin-bottom:18px;">
+                        <a onclick="closeStudentCourseWorkspace()" style="cursor:pointer; display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:var(--accent); background:rgba(99,102,241,0.06); padding:8px 18px; border-radius:10px; border:1px solid rgba(99,102,241,0.1); transition:all 0.2s ease;">
+                            <i class="fa-solid fa-arrow-left-long"></i> Back to My Courses
+                        </a>
+                    </div>
+
+                    <!-- Workspace Header Banner -->
+                    <div id="ws-subject-banner" style="background:linear-gradient(135deg,#6366f1,#3b82f6); border-radius:20px; padding:28px 30px; margin-bottom:22px; position:relative; overflow:hidden; box-shadow:0 10px 30px rgba(99,102,241,0.2);">
+                        <i id="ws-subject-bg-icon" class="fa-solid fa-book" style="position:absolute; right:30px; top:50%; transform:translateY(-50%); font-size:70px; color:rgba(255,255,255,0.12);"></i>
+                        <div style="position:relative; z-index:2;">
+                            <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+                                <span id="ws-subject-code" style="font-size:12px; font-weight:700; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:1px;">MAT-101</span>
+                                <span style="width:4px; height:4px; background:rgba(255,255,255,0.4); border-radius:50%;"></span>
+                                <span style="font-size:12px; font-weight:700; color:rgba(255,255,255,0.7);">Semester – II</span>
+                            </div>
+                            <h2 id="ws-subject-name" style="font-family:var(--font-heading); font-size:26px; font-weight:800; color:white; margin:0 0 6px 0;">Mathematics</h2>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <div id="ws-subject-instructor-avatar" style="width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;">D</div>
+                                <span id="ws-subject-instructor-name" style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.85);">Dr. Amit Patel</span>
+                                <span style="font-size:11px;color:rgba(255,255,255,0.5);">·</span>
+                                <span id="ws-subject-room" style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);">Room 204</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Workspace Content Grid: Notes / Quizzes / Assignments -->
+                    <div style="display:grid; grid-template-columns:1fr; gap:20px;">
+
+                        <!-- Class Notes Section -->
+                        <div class="tasks-col-card" style="border-left:4px solid var(--accent);">
+                            <div class="tasks-col-title" style="font-size:15px;">
+                                <i class="fa-solid fa-book-open" style="color:var(--accent);"></i>
+                                Class Notes & Study Material
+                            </div>
+                            <div id="ws-notes-list">
+                                <div class="tasks-empty" style="padding:30px;">
+                                    <i class="fa-solid fa-folder-open" style="font-size:28px;opacity:0.25;display:block;margin-bottom:10px;"></i>
+                                    <span style="font-weight:600;">No class notes uploaded yet</span>
+                                    <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Your teacher will upload study material here.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Two-column grid for quizzes and assignments -->
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                            <!-- Quizzes for this subject -->
+                            <div class="tasks-col-card" style="border-left:4px solid #8b5cf6;">
+                                <div class="tasks-col-title" style="font-size:15px;">
+                                    <i class="fa-solid fa-circle-question" style="color:#8b5cf6;"></i>
+                                    Quizzes
+                                    <span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--text-muted);" id="ws-quiz-count">0</span>
+                                </div>
+                                <div id="ws-quizzes-list">
+                                    <div class="tasks-empty">
+                                        <i class="fa-solid fa-hourglass" style="font-size:22px;opacity:0.25;display:block;margin-bottom:8px;"></i>
+                                        No quizzes for this subject
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Assignments for this subject -->
+                            <div class="tasks-col-card" style="border-left:4px solid #f59e0b;">
+                                <div class="tasks-col-title" style="font-size:15px;">
+                                    <i class="fa-solid fa-file-lines" style="color:#f59e0b;"></i>
+                                    Assignments
+                                    <span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--text-muted);" id="ws-assignment-count">0</span>
+                                </div>
+                                <div id="ws-assignments-list">
+                                    <div class="tasks-empty">
+                                        <i class="fa-solid fa-hourglass" style="font-size:22px;opacity:0.25;display:block;margin-bottom:8px;"></i>
+                                        No active assignments available
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- end student-course-workspace-view -->
+
+            </div><!-- end course panel -->
+
+        </main>
+    </div>
+
+    <!-- ── Class Schedule Detail Modal ── -->
+    <div id="class-detail-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 450px;">
+            <button class="modal-close" onclick="closeClassDetailModal()">&times;</button>
+            <div id="modal-class-accent" style="height: 6px; width: 100%; border-radius: 3px; margin-bottom: 20px;"></div>
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+                <div id="modal-class-icon" style="width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px;"></div>
+                <div>
+                    <h3 id="modal-class-title" style="font-family:var(--font-heading);font-size:20px;font-weight:700;color:var(--text-main); margin-bottom: 2px;">Subject Name</h3>
+                    <span id="modal-class-time" class="sch-time" style="font-size: 11px;">8:00 AM - 9:15 AM</span>
+                </div>
+            </div>
+            
+            <div style="display:flex;flex-direction:column;gap:14px;background:rgba(99, 102, 241, 0.02);border:1px solid rgba(99, 102, 241, 0.08);padding:18px;border-radius:14px;margin-bottom:20px;">
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(99, 102, 241, 0.05);padding-bottom:8px; align-items:center;">
+                    <span style="font-size:13px;color:var(--text-muted);font-weight:600;"><i class="fa-solid fa-chalkboard-user"></i> Instructor</span>
+                    <strong id="modal-class-teacher" style="font-size:13px;color:var(--text-main);">Teacher Name</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(99, 102, 241, 0.05);padding-bottom:8px; align-items:center;">
+                    <span style="font-size:13px;color:var(--text-muted);font-weight:600;"><i class="fa-solid fa-location-dot"></i> Room / Location</span>
+                    <strong id="modal-class-room" style="font-size:13px;color:var(--text-main);">Room 204</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(99, 102, 241, 0.05);padding-bottom:8px; align-items:center;">
+                    <span style="font-size:13px;color:var(--text-muted);font-weight:600;"><i class="fa-solid fa-book-open"></i> Session Topic</span>
+                    <strong id="modal-class-topic" style="font-size:13px;color:var(--text-main);">Linear Algebra</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:13px;color:var(--text-muted);font-weight:600;"><i class="fa-solid fa-circle-info"></i> Status</span>
+                    <span id="modal-class-status" class="badge success" style="padding: 2px 8px; font-size: 11px;">Active</span>
+                </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px; margin-bottom:20px;">
+                <h4 style="font-size:12px; color:var(--text-muted); text-transform:uppercase; font-weight:700; letter-spacing:0.5px; margin-bottom:4px;">Quick Actions & resources</h4>
+                <a href="#" onclick="simulatedJoin(event)" class="btn-primary" style="width:100%;padding:12px;border-radius:12px; text-align:center; text-decoration:none; display:block; font-weight: 700; font-size: 14px;">
+                    <i class="fa-solid fa-video" style="margin-right: 6px;"></i> Join Virtual Classroom
+                </a>
+                <div style="display:flex; gap:10px;">
+                    <a href="#" onclick="simulatedJoin(event)" style="flex:1; background:rgba(99, 102, 241, 0.06); border:1px solid rgba(99, 102, 241, 0.12); color:var(--accent); padding:10px; border-radius:10px; text-align:center; text-decoration:none; font-weight:600; font-size:12px; display:inline-block;">
+                        <i class="fa-solid fa-file-pdf"></i> Syllabus
+                    </a>
+                    <a href="#" onclick="simulatedJoin(event)" style="flex:1; background:rgba(99, 102, 241, 0.06); border:1px solid rgba(99, 102, 241, 0.12); color:var(--accent); padding:10px; border-radius:10px; text-align:center; text-decoration:none; font-weight:600; font-size:12px; display:inline-block;">
+                        <i class="fa-solid fa-folder-open"></i> Notes & Tasks
+                    </a>
+                </div>
+            </div>
+            
+            <div>
+                <button class="btn-primary" style="width:100%;padding:12px;border-radius:12px; background:transparent !important; color:var(--accent) !important; border:1px solid rgba(99, 102, 241, 0.3) !important; box-shadow:none !important;" onclick="closeClassDetailModal()">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Profile Modal ── -->
+    <div id="student-profile-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeStudentProfileModal()">&times;</button>
+            <div style="text-align:center;margin-bottom:24px;">
+                <div class="student-avatar-lg" style="margin:0 auto 14px auto;">{{ student.name[0] }}</div>
+                <h3 style="font-family:var(--font-heading);font-size:21px;font-weight:700;color:var(--text-main);">{{ student.name }}</h3>
+                <span class="badge info" style="margin-top:5px;">Active Student</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;background:rgba(99, 102, 241, 0.02);border:1px solid rgba(99, 102, 241, 0.08);padding:18px;border-radius:14px;">
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(99, 102, 241, 0.05);padding-bottom:8px;">
+                    <span style="font-size:13px;color:var(--text-muted);font-weight:600;"><i class="fa-solid fa-id-card"></i> Roll Number</span>
+                    <strong style="font-size:13px;color:var(--text-main);">{{ student.roll_number }}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(99, 102, 241, 0.05);padding-bottom:8px;">
+                    <span style="font-size:13px;color:var(--text-muted);font-weight:600;"><i class="fa-solid fa-school"></i> Class / Section</span>
+                    <strong style="font-size:13px;color:var(--text-main);">{{ student.class_name }}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(99, 102, 241, 0.05);padding-bottom:8px;">
+                    <span style="font-size:13px;color:var(--text-muted);font-weight:600;"><i class="fa-solid fa-envelope"></i> Email</span>
+                    <strong style="font-size:13px;color:var(--text-main);">{{ student.email }}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;">
+                    <span style="font-size:13px;color:var(--text-muted);font-weight:600;"><i class="fa-solid fa-calendar"></i> Enrolled Date</span>
+                    <strong style="font-size:13px;color:var(--text-main);">July 15, 2025</strong>
+                </div>
+            </div>
+            <div style="margin-top:22px;">
+                <button class="btn-primary" style="width:100%;padding:12px;border-radius:12px;" onclick="closeStudentProfileModal()">Close Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Quiz Simulator Modal ── -->
+    <div id="quiz-simulator-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width:560px; overflow:hidden;">
+            <button class="modal-close" onclick="closeQuizSimulator()" style="z-index:2; position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.3); color:#fff; border:none; width:32px; height:32px; border-radius:50%; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center;">&times;</button>
+            <!-- Header injected by JS -->
+            <div id="quiz-sim-inner"></div>
+        </div>
+    </div>
+
+    <!-- ── Assignment Submission Modal ── -->
+    <div id="assignment-submit-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width:480px;">
+            <button class="modal-close" onclick="closeAssignmentModal()">&times;</button>
+            <div style="text-align:center; margin-bottom:22px;">
+                <div style="width:60px;height:60px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px auto;font-size:26px;color:#fff;">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <h3 id="asg-modal-title" style="font-family:var(--font-heading);font-size:19px;font-weight:700;color:var(--text-main);margin-bottom:4px;">Submit Assignment</h3>
+                <p id="asg-modal-meta" style="font-size:13px;color:var(--text-muted);">Upload your work before the deadline.</p>
+            </div>
+            <div id="asg-submit-body">
+                <div style="background:rgba(99,102,241,0.04);border:1.5px dashed rgba(99,102,241,0.25);border-radius:14px;padding:24px;text-align:center;margin-bottom:18px;cursor:pointer;" onclick="triggerFileUpload()" id="asg-drop-area">
+                    <i class="fa-solid fa-cloud-arrow-up" style="font-size:32px;color:#6366f1;margin-bottom:10px;display:block;"></i>
+                    <p style="font-size:13.5px;font-weight:700;color:var(--text-main);margin-bottom:4px;">Click to Upload File</p>
+                    <p style="font-size:11.5px;color:var(--text-muted);">PDF, DOCX, ZIP — Max 10 MB</p>
+                    <input type="file" id="asg-file-input" style="display:none;" onchange="onAsgFileSelected(this)">
+                </div>
+                <div id="asg-file-preview" style="display:none;background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.18);border-radius:12px;padding:12px 16px;display:none;align-items:center;gap:12px;margin-bottom:18px;">
+                    <i class="fa-solid fa-file-circle-check" style="color:var(--accent);font-size:22px;"></i>
+                    <div style="flex:1;">
+                        <div id="asg-file-name" style="font-size:13px;font-weight:700;color:var(--text-main);">filename.pdf</div>
+                        <div style="font-size:11px;color:var(--text-muted);">Ready to submit</div>
+                    </div>
+                    <button onclick="clearAsgFile()" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:16px;"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <button class="task-action-btn primary-btn" onclick="submitAssignment()" id="asg-submit-btn">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Assignment
+                </button>
+            </div>
+            <div id="asg-success-body" style="display:none;text-align:center;padding:20px 0;">
+                <div style="width:80px;height:80px;background:linear-gradient(135deg,#10b981,#059669);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px auto;font-size:34px;color:#fff;">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 style="font-family:var(--font-heading);font-size:20px;font-weight:700;color:var(--text-main);margin-bottom:8px;">Submitted Successfully!</h3>
+                <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:20px;">Your assignment has been received. The teacher will review it soon.</p>
+                <button class="task-action-btn primary-btn" onclick="closeAssignmentModal()">
+                    <i class="fa-solid fa-check-double"></i> Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Toast Container ── -->
+    <div id="toast-container" style="position:fixed;bottom:28px;right:28px;z-index:9999;display:flex;flex-direction:column;gap:10px;"></div>
+
+    <!-- ── Data for JS ── -->
+    <script>
+        const studentMarksData = {
+            name:     "{{ student.name }}",
+            subjects: {{ student.marks.keys() | list | tojson }},
+            marks:    {{ student.marks.values() | list | tojson }}
+        };
+    </script>
+    <script src="/static/js/student.js"></script>
+</body>
+</html>
+

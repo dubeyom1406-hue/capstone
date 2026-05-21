@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Portal Gateway | Academix</title>
+    
+    <!-- CSS imports -->
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/teacher_auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Premium Animated Background Blobs -->
+    <div class="bg-blob-container">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header id="main-header" style="background: rgba(240, 247, 255, 0.4);">
+        <a href="/" class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">Academix<span>SRMS</span></div>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="/student/auth"><i class="fa-solid fa-user-graduate"></i> Student Portal</a></li>
+                <li><a href="/teacher/auth" class="active"><i class="fa-solid fa-lock"></i> Teacher Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Authentication Section with Sliding Sign-In / Sign-Up Panels -->
+    <section class="sliding-auth-wrapper">
+        <div class="sliding-auth-container teacher-theme" id="auth-container">
+            
+            <!-- REGISTER FORM SIDE (Left static container, active when sliding) -->
+            <div class="form-side-container register-side" id="side-register">
+                <div class="portal-card-header">
+                    <div class="logo-icon" style="width: 50px; height: 50px; font-size: 24px; margin: 0 auto 12px;"><i class="fa-solid fa-user-plus"></i></div>
+                    <h3>Register Account</h3>
+                    <p>Create a teacher account to manage student grades</p>
+                </div>
+                
+                <form id="teacher-register-form" onsubmit="submitTeacherRegister(event)">
+                    <div class="form-group">
+                        <label for="reg-name">FULL NAME</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="reg-name" class="form-control" placeholder="Enter full legal name" required autocomplete="off">
+                            <i class="fa-solid fa-user-tie input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-username">CHOOSE USERNAME</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="reg-username" class="form-control" placeholder="Choose teacher handle username" required autocomplete="off">
+                            <i class="fa-solid fa-at input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-email">EMAIL ID</label>
+                        <div class="input-with-icon">
+                            <input type="email" id="reg-email" class="form-control" placeholder="Enter official school email" required autocomplete="off">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">PASSWORD</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="reg-password" class="form-control" placeholder="Create secure password" required autocomplete="off">
+                            <i class="fa-solid fa-key input-icon"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">
+                        <span>Register & Sign In</span> <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </form>
+                
+                <div class="auth-helper-text">
+                    <span>Already registered?</span>
+                    <button class="btn-link" onclick="toggleAuthSlide('login')">Sign In</button>
+                </div>
+            </div>
+
+            <!-- LOGIN FORM SIDE (Right static container, active by default) -->
+            <div class="form-side-container login-side" id="side-login">
+                <div class="portal-card-header">
+                    <div class="logo-icon" style="width: 50px; height: 50px; font-size: 24px; margin: 0 auto 12px; background: rgba(16, 185, 129, 0.1); color: var(--success);"><i class="fa-solid fa-user-shield"></i></div>
+                    <h3>Teacher Sign In</h3>
+                    <p>Access control center to input results & details</p>
+                </div>
+                
+                <form id="teacher-login-form" onsubmit="submitTeacherLogin(event)">
+                    <div class="form-group">
+                        <label for="login-username">USERNAME</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="login-username" class="form-control" placeholder="e.g. admin" required autocomplete="off">
+                            <i class="fa-solid fa-user input-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">PASSWORD</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="login-password" class="form-control" placeholder="Enter password (admin)" required autocomplete="off">
+                            <i class="fa-solid fa-key input-icon"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">
+                        <span>Log In to Dashboard</span> <i class="fa-solid fa-right-to-bracket"></i>
+                    </button>
+                </form>
+                
+                <div class="auth-helper-text">
+                    <span>New User?</span>
+                    <button class="btn-link" onclick="toggleAuthSlide('register')">Register here</button>
+                </div>
+            </div>
+
+            <!-- DYNAMIC SLIDING PHOTO OVERLAY -->
+            <div class="photo-side-overlay" id="photo-overlay">
+                <div class="overlay-inner">
+                    <!-- Overlay Panel Right (Visible during Login flow - prompts to register) -->
+                    <div class="overlay-panel overlay-right">
+                        <div class="overlay-content">
+                            <div class="overlay-brand-icon"><i class="fa-solid fa-book-open"></i></div>
+                            <h2>Manage Student Records</h2>
+                            <p>Seamlessly update subject grades, analyze class performance metrics, and handle school rolls.</p>
+                            <button class="btn-outline-light" onclick="toggleAuthSlide('register')">New User? Register</button>
+                        </div>
+                    </div>
+                    <!-- Overlay Panel Left (Visible during Register flow - prompts to login) -->
+                    <div class="overlay-panel overlay-left">
+                        <div class="overlay-content">
+                            <div class="overlay-brand-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                            <h2>Welcome Teacher!</h2>
+                            <p>To access the main results administration console, please log in with your official username.</p>
+                            <button class="btn-outline-light" onclick="toggleAuthSlide('login')">Sign In</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">
+            <div class="logo-icon" style="width: 32px; height: 32px; font-size: 16px;"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text" style="font-size: 18px;">Academix<span>SRMS</span></div>
+        </div>
+        <p class="footer-text">&copy; 2026 Academix. Crafted with excellence for educational portals.</p>
+    </footer>
+
+    <!-- Toasts Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JS Scripts -->
+    <script src="/static/js/teacher_auth.js"></script>
+</body>
+</html>
+

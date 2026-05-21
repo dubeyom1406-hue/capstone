@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Portal | Academix</title>
+    
+    <!-- CSS imports -->
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/admin_dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="teacher-srms-shell">
+
+    <!-- Premium Animated Background Blobs -->
+    <div class="bg-blob-container">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+    </div>
+
+    <!-- Main Glassmorphic Application Shell -->
+    <div class="app-container">
+        
+        <!-- Mobile Sidebar Overlay -->
+        <div class="sidebar-overlay" onclick="toggleMobileSidebar()"></div>
+
+        <!-- Left Sidebar Section -->
+        <aside class="sidebar collapsed">
+            <div class="sidebar-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="active" id="tab-overview">
+                    <a href="#" onclick="switchTab('overview')">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li id="tab-courses">
+                    <a href="#" onclick="switchTab('courses')">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li id="tab-schedule">
+                    <a href="#" onclick="switchTab('schedule')">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Schedule</span>
+                    </a>
+                </li>
+                <li id="tab-students">
+                    <a href="#" onclick="switchTab('students')">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span>Students</span>
+                    </a>
+                </li>
+                <li id="tab-messages">
+                    <a href="#" onclick="switchTab('messages')">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <span>Messages</span>
+                    </a>
+                </li>
+                <li id="tab-settings">
+                    <a href="#" onclick="switchTab('settings')">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                
+                <!-- Logout aligned at the bottom -->
+                <li style="margin-top: auto;">
+                    <a href="#" onclick="handleLogout()">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Top Header Bar -->
+            <div class="dashboard-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()"><i class="fa-solid fa-bars"></i></button>
+                    <h1 id="welcome-text">Dashboard</h1>
+                </div>
+                <div class="header-actions">
+                    <!-- Dynamic Class Selector Dropdown -->
+                    <div class="glass-dropdown-wrapper" id="dashboard-class-selector" style="margin-right: 10px;">
+                        <select onchange="changeDashboardClass(this.value)" class="glass-input" style="padding: 10px 15px; font-weight: 700; border-radius: 12px; background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255, 255, 255, 0.5); color: #1e293b; outline: none; cursor: pointer;">
+                            <option value="all">📁 All Class Sections</option>
+                            <option value="Class 10-A">Class 10-A (General)</option>
+                            <option value="Class 12-B">Class 12-B (Science/CS)</option>
+                        </select>
+                    </div>
+                    <div class="header-btn" title="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <div class="header-btn" title="Notifications" onclick="switchTab('messages')">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=faces" alt="Teacher Profile" class="profile-avatar">
+                </div>
+            </div>
+
+            <!-- TAB PANEL 1: OVERVIEW DASHBOARD -->
+            <div class="dashboard-panel active" id="panel-overview">
+                <!-- Stats Overview Row -->
+                <div class="stats-row" style="margin-bottom: 25px;">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-details">
+                            <div class="stat-value">--</div>
+                            <div class="stat-label">Total Students Taught</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="stat-details">
+                            <div class="stat-value">--</div>
+                            <div class="stat-label">Class Pass Rate</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-square-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <div class="stat-value">--</div>
+                            <div class="stat-label">Passing Students</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="stat-details">
+                            <div class="stat-value" id="stat-avg-grade">6.5</div>
+                            <div class="stat-label">Avg. Class GPA</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Performance Alerts Box -->
+                <div id="performance-alerts-box" style="margin-bottom: 20px;"></div>
+                
+                <div class="widgets-grid">
+                    
+                    <!-- Column 1 -->
+                    <div class="widget-column">
+                        <div class="widget-card">
+                            <div class="widget-title">Syllabus Coverage</div>
+                            <div class="progress-subtitle">Computer Science (Class 12-B)</div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 75%;"></div>
+                            </div>
+                            <div class="progress-percent">75% Coverage</div>
+                        </div>
+                        
+                        <div class="widget-card">
+                            <div class="widget-title">Class Attendance Average</div>
+                            <div class="attendance-ring-wrapper">
+                                <svg class="attendance-ring-svg" width="120" height="120" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="50" stroke="rgba(255, 255, 255, 0.4)" stroke-width="8" fill="transparent"/>
+                                    <circle cx="60" cy="60" r="50" stroke="#14b8a6" stroke-width="8" fill="transparent" 
+                                            stroke-dasharray="314.16" stroke-dashoffset="47.12" stroke-linecap="round"/>
+                                </svg>
+                                <div class="attendance-ring-text">85%</div>
+                            </div>
+                            <div id="absentees-dynamic-list" style="margin-top: 15px; border-top: 1px dashed rgba(255, 255, 255, 0.3); padding-top: 10px;"></div>
+                        </div>
+                        
+                        <div class="widget-card">
+                            <div class="widget-title">Teacher Announcements</div>
+                            <div class="announcement-text">Staff meeting scheduled today at 04:00 PM in Conference Room B.</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Column 2 -->
+                    <div class="widget-column">
+                        <div class="widget-card">
+                            <div class="widget-title">My Lecture Schedule</div>
+                            <div class="class-subtitle">Physics Lab (Class 12-B)</div>
+                            <div class="class-time">Apr 24 &nbsp;1:00 PM–2:30 PM</div>
+                        </div>
+                        
+                        <div class="widget-card">
+                            <div class="widget-title">Grade Distribution</div>
+                            <div class="bar-chart-container">
+                                <div class="bar-chart-col">
+                                    <div class="bar-chart-bar" id="bar-grade-a" style="height: 60%;"></div>
+                                    <div class="bar-chart-label">A</div>
+                                </div>
+                                <div class="bar-chart-col">
+                                    <div class="bar-chart-bar" id="bar-grade-b" style="height: 90%;"></div>
+                                    <div class="bar-chart-label">B</div>
+                                </div>
+                                <div class="bar-chart-col">
+                                    <div class="bar-chart-bar" id="bar-grade-c" style="height: 75%;"></div>
+                                    <div class="bar-chart-label">C</div>
+                                </div>
+                                <div class="bar-chart-col">
+                                    <div class="bar-chart-bar" id="bar-grade-d" style="height: 45%;"></div>
+                                    <div class="bar-chart-label">D</div>
+                                </div>
+                                <div class="bar-chart-col">
+                                    <div class="bar-chart-bar" id="bar-grade-f" style="height: 20%;"></div>
+                                    <div class="bar-chart-label">F</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Column 3 -->
+                    <div class="widget-column">
+                        <div class="widget-card">
+                            <div class="widget-title">Teacher Tasks Checklist</div>
+                            <div class="tasks-list">
+                                <div class="task-item" onclick="toggleTask(this)">
+                                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                                    <span>Grade Physics Lab Reports</span>
+                                </div>
+                                <div class="task-item checked" onclick="toggleTask(this)">
+                                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                                    <span>Upload Term 2 Syllabus Notes</span>
+                                </div>
+                                <div class="task-item" onclick="toggleTask(this)">
+                                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                                    <span>Prepare Quiz for Class 10-A</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="widget-card">
+                            <div class="widget-title">Academic Calendar</div>
+                            <div class="calendar-grid">
+                                <div class="calendar-day-header">S</div>
+                                <div class="calendar-day-header">M</div>
+                                <div class="calendar-day-header">T</div>
+                                <div class="calendar-day-header">W</div>
+                                <div class="calendar-day-header">T</div>
+                                <div class="calendar-day-header">F</div>
+                                <div class="calendar-day-header">S</div>
+                                
+                                <div class="calendar-day">2</div>
+                                <div class="calendar-day">3</div>
+                                <div class="calendar-day">4</div>
+                                <div class="calendar-day">5</div>
+                                <div class="calendar-day">6</div>
+                                <div class="calendar-day">7</div>
+                                <div class="calendar-day">8</div>
+                                
+                                <div class="calendar-day">9</div>
+                                <div class="calendar-day">10</div>
+                                <div class="calendar-day">11</div>
+                                <div class="calendar-day">12</div>
+                                <div class="calendar-day">13</div>
+                                <div class="calendar-day">14</div>
+                                <div class="calendar-day">15</div>
+                                
+                                <div class="calendar-day">16</div>
+                                <div class="calendar-day">17</div>
+                                <div class="calendar-day">18</div>
+                                <div class="calendar-day">19</div>
+                                <div class="calendar-day">20</div>
+                                <div class="calendar-day">21</div>
+                                <div class="calendar-day">22</div>
+                                
+                                <div class="calendar-day">23</div>
+                                <div class="calendar-day active">24</div>
+                                <div class="calendar-day">25</div>
+                                <div class="calendar-day">26</div>
+                                <div class="calendar-day">27</div>
+                                <div class="calendar-day">28</div>
+                                <div class="calendar-day">29</div>
+                            </div>
+                        </div>
+                        
+                        <div class="widget-card">
+                            <div class="widget-title">Staff Bulletins</div>
+                            <div class="announcement-text">Annual academic reviews are due by next Friday. Please submit standard forms.</div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- TAB PANEL 2: MANAGE STUDENTS CRUD -->
+            <div class="dashboard-panel" id="panel-students">
+                <!-- Dynamic Student Stats Banner -->
+                <div class="student-stats-row" id="student-directory-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                    <div class="student-stat-mini-card" style="background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); border-radius: 16px; padding: 15px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);">
+                        <div class="mini-icon" style="background: rgba(99, 102, 241, 0.08); color: #6366f1; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px;"><i class="fa-solid fa-users"></i></div>
+                        <div>
+                            <div id="stat-student-total" style="font-size: 18px; font-weight: 800; color: #0c4a6e; font-family: 'Outfit', sans-serif;">--</div>
+                            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Registered Students</div>
+                        </div>
+                    </div>
+                    <div class="student-stat-mini-card" style="background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); border-radius: 16px; padding: 15px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);">
+                        <div class="mini-icon" style="background: rgba(16, 185, 129, 0.08); color: #10b981; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px;"><i class="fa-solid fa-chart-pie"></i></div>
+                        <div>
+                            <div id="stat-student-avg" style="font-size: 18px; font-weight: 800; color: #0c4a6e; font-family: 'Outfit', sans-serif;">--</div>
+                            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Class Average</div>
+                        </div>
+                    </div>
+                    <div class="student-stat-mini-card" style="background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); border-radius: 16px; padding: 15px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);">
+                        <div class="mini-icon" style="background: rgba(245, 158, 11, 0.08); color: #f59e0b; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px;"><i class="fa-solid fa-trophy"></i></div>
+                        <div>
+                            <div id="stat-student-best" style="font-size: 18px; font-weight: 800; color: #0c4a6e; font-family: 'Outfit', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px;">--</div>
+                            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Top Scorer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crud-card">
+                    <div class="crud-card-header" style="flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <h2 style="font-size: 22px; font-weight: 800; color: #0c4a6e; font-family: 'Outfit', sans-serif; margin: 0;">Student Directory Workspace</h2>
+                            <p style="font-size: 13px; color: #64748b; font-weight: 600; margin: 0;">Search, inspect grades, and manage student registry</p>
+                        </div>
+                        <div class="header-actions" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <!-- Live Search Text Box -->
+                            <div class="glass-input-wrapper" style="position: relative; display: flex; align-items: center;">
+                                <input type="text" id="student-search-input" class="glass-input" placeholder="Search by name or roll..." onkeyup="filterStudentsTable()" style="padding: 10px 15px 10px 40px; font-size: 13px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.4); outline: none; width: 200px; font-weight: 600; color: #1e293b;">
+                                <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 15px; color: #64748b; font-size: 14px;"></i>
+                            </div>
+                            
+                            <!-- Class Dropdown Filter -->
+                            <div class="glass-dropdown-wrapper">
+                                <select id="student-class-filter" onchange="filterStudentsTable()" class="glass-input" style="padding: 10px 15px; font-weight: 700; border-radius: 12px; background: rgba(255, 255, 255, 0.4); border: 1px solid rgba(255, 255, 255, 0.5); color: #1e293b; outline: none; cursor: pointer; font-size: 13px;">
+                                    <option value="all">📁 All Class Sections</option>
+                                    <option value="Class 10-A">Class 10-A (General)</option>
+                                    <option value="Class 12-B">Class 12-B (Science/CS)</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Gorgeous View Switcher Toggle -->
+                            <div class="view-toggle-segment" style="display: flex; background: rgba(255, 255, 255, 0.3); border: 1.5px solid rgba(255, 255, 255, 0.4); padding: 3px; border-radius: 12px; gap: 4px;">
+                                <button type="button" class="toggle-btn active" id="btn-student-grid" onclick="toggleStudentDirectoryView('grid')" title="Card Grid View" style="border: none; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #ffffff; border-radius: 8px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 3px 8px rgba(99, 102, 241, 0.15);"><i class="fa-solid fa-grip-vertical"></i></button>
+                                <button type="button" class="toggle-btn" id="btn-student-table" onclick="toggleStudentDirectoryView('table')" title="Detailed Table View" style="border: none; background: transparent; color: #475569; border-radius: 8px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease;"><i class="fa-solid fa-list-check"></i></button>
+                            </div>
+                            
+                            <!-- Add Student Button -->
+                            <button class="btn-glass-primary" onclick="openAddStudentModal()" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); border: none; color: #ffffff; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25); padding: 10px 18px; font-size: 13px; font-weight: 700; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-user-plus"></i> Add Student
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 1. Grid of Student Cards (Default Modern View) -->
+                    <div id="students-grid-container" style="animation: fadeInUp 0.4s ease-out;">
+                        <div class="student-cards-grid" id="students-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px;">
+                            <!-- Loaded dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- 2. Detailed Table View (Classic refactored view, hidden by default) -->
+                    <div id="students-table-container" style="display: none; animation: fadeInUp 0.4s ease-out;">
+                        <div class="glass-table-wrapper" style="background: rgba(255, 255, 255, 0.35); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.015); overflow-x: auto;">
+                            <table class="glass-table" id="students-table" style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border-bottom: 1.5px solid rgba(0, 0, 0, 0.05); text-align: left;">
+                                        <th style="padding: 16px 20px; font-size: 12.5px; font-weight: 800; color: #475569; text-transform: uppercase;">Roll Number</th>
+                                        <th style="padding: 16px 20px; font-size: 12.5px; font-weight: 800; color: #475569; text-transform: uppercase;">Full Name</th>
+                                        <th style="padding: 16px 20px; font-size: 12.5px; font-weight: 800; color: #475569; text-transform: uppercase;">Class Section</th>
+                                        <th style="padding: 16px 20px; font-size: 12.5px; font-weight: 800; color: #475569; text-transform: uppercase;">Email ID</th>
+                                        <th style="padding: 16px 20px; font-size: 12.5px; font-weight: 800; color: #475569; text-transform: uppercase;">Aggregate %</th>
+                                        <th style="padding: 16px 20px; font-size: 12.5px; font-weight: 800; color: #475569; text-transform: uppercase;">Status</th>
+                                        <th style="padding: 16px 20px; font-size: 12.5px; font-weight: 800; color: #475569; text-transform: uppercase;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-table-body">
+                                    <!-- Loaded dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB PANEL 3: COURSES (Dynamic & Simulated Workspaces) -->
+            <div class="dashboard-panel" id="panel-courses">
+                
+                <!-- 1. Grid of Course Cards (Initial View) -->
+                <div id="courses-grid-view" class="crud-card simulated-page-card">
+                    <div class="crud-card-header">
+                        <h2>My Assigned Subjects (CS & Data Analytics)</h2>
+                    </div>
+                    
+                    <div class="course-grid" id="assigned-courses-grid">
+                        <!-- Loaded dynamically via JS for full interactive sync, but seeded with default visual skeletons -->
+                    </div>
+                </div>
+
+                <!-- 2. Course Workspace Detail Panel (Click-inside View) -->
+                <div id="course-workspace-view" class="course-workspace">
+                    <div class="workspace-nav-bar">
+                        <a onclick="closeCourseWorkspace()" class="workspace-back-btn">
+                            <i class="fa-solid fa-arrow-left-long"></i> Back to Courses Grid
+                        </a>
+                    </div>
+
+                    <div class="workspace-header">
+                        <div class="workspace-banner" id="workspace-active-banner">
+                            <div class="workspace-title-section">
+                                <h3 id="workspace-active-title">BO CDA 104: Programming & Data Structures</h3>
+                                <p id="workspace-active-meta">Semester II · Computer Science & Data Analytics</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions Row inside workspace -->
+                    <div class="workspace-action-bar">
+                        <div class="workspace-action-card" onclick="openCreateQuizModal()">
+                            <div class="action-card-icon quiz">
+                                <i class="fa-solid fa-circle-question"></i>
+                            </div>
+                            <div class="action-card-details">
+                                <h4>Create Quiz</h4>
+                                <p>Draft dynamic MCQ tests</p>
+                            </div>
+                        </div>
+
+                        <div class="workspace-action-card" onclick="openCreateAssignmentModal()">
+                            <div class="action-card-icon assignment">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
+                            <div class="action-card-details">
+                                <h4>Create Assignment</h4>
+                                <p>Upload homework & guides</p>
+                            </div>
+                        </div>
+
+                        <div class="workspace-action-card" onclick="triggerStartClassSimulation()">
+                            <div class="action-card-icon live">
+                                <i class="fa-solid fa-tower-broadcast"></i>
+                            </div>
+                            <div class="action-card-details">
+                                <h4>Start Live Class</h4>
+                                <p>Launch connection stream</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lists Grid -->
+                    <div class="widgets-grid" style="grid-template-columns: 1.2fr 0.8fr; margin-top: 10px;">
+                        <!-- Quizzes list -->
+                        <div class="widget-card simulated-page-card" style="margin:0;">
+                            <div class="widget-title" style="display:flex; justify-content:space-between; align-items:center;">
+                                <span>Published Course Quizzes</span>
+                                <i class="fa-solid fa-circle-check" style="color: #6366f1;"></i>
+                            </div>
+                            <div class="simulated-list" id="workspace-quizzes-list">
+                                <!-- Dynamic additions -->
+                            </div>
+                        </div>
+                        
+                        <!-- Assignments list -->
+                        <div class="widget-card simulated-page-card" style="margin:0;">
+                            <div class="widget-title" style="display:flex; justify-content:space-between; align-items:center;">
+                                <span>Published Assignments</span>
+                                <i class="fa-solid fa-file-signature" style="color: #8b5cf6;"></i>
+                            </div>
+                            <div class="simulated-list" id="workspace-assignments-list">
+                                <!-- Dynamic additions -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- TAB PANEL 4: SCHEDULE (Interactive Week Planner) -->
+            <div class="dashboard-panel" id="panel-schedule">
+                <div class="crud-card simulated-page-card" style="gap: 15px;">
+                    <div class="crud-card-header" style="margin-bottom: 5px;">
+                        <div>
+                            <h2 style="font-size: 22px; font-weight: 800; color: #0c4a6e; font-family: 'Outfit', sans-serif;">Academic Lecture Planner</h2>
+                            <p style="font-size: 13px; color: #64748b; font-weight: 600; margin: 4px 0 0 0;">Manage and schedule dynamic weekly course classes</p>
+                        </div>
+                        <button class="btn-glass-primary" onclick="openScheduleClassModal()" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); border: none; color: #ffffff; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25); padding: 10px 20px;">
+                            <i class="fa-solid fa-calendar-plus"></i> Schedule Extra Class
+                        </button>
+                    </div>
+
+                    <!-- Sleek Week/Month Segment Switcher -->
+                    <div class="schedule-view-selector" style="display: flex; gap: 8px; margin-bottom: 5px; background: rgba(255, 255, 255, 0.35); border: 1px solid rgba(255, 255, 255, 0.5); backdrop-filter: blur(10px); padding: 4px; border-radius: 12px; width: fit-content;">
+                        <button type="button" class="view-toggle-btn active" id="btn-view-week" onclick="toggleScheduleView('week')">
+                            <i class="fa-solid fa-calendar-week"></i> Week View
+                        </button>
+                        <button type="button" class="view-toggle-btn" id="btn-view-month" onclick="toggleScheduleView('month')">
+                            <i class="fa-solid fa-calendar-days"></i> Month View
+                        </button>
+                    </div>
+
+                    <!-- Beautiful Horizontal Weekly Day Strip -->
+                    <div class="schedule-day-strip" id="schedule-weekly-strip">
+                        <!-- Rendered dynamically in JS: MON to SAT with session counts -->
+                    </div>
+
+                    <!-- Monthly Calendar Container (Hidden by default) -->
+                    <div id="schedule-monthly-calendar-container" style="display: none; animation: fadeInUp 0.4s ease-out; margin-bottom: 20px;">
+                        <div class="monthly-calendar" style="background: rgba(255, 255, 255, 0.45); border: 1.5px solid rgba(255, 255, 255, 0.5); backdrop-filter: blur(20px); border-radius: 20px; padding: 18px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.015);">
+                            <!-- Calendar Month Header -->
+                            <div class="calendar-header-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <button type="button" class="month-nav-btn" onclick="navigateCalendarMonth(-1)" style="border: none; background: rgba(255, 255, 255, 0.6); color: #6366f1; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; border: 1px solid rgba(99, 102, 241, 0.15);"><i class="fa-solid fa-chevron-left"></i></button>
+                                <h3 id="calendar-month-title" style="font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 800; color: #0c4a6e; margin: 0;">May 2026</h3>
+                                <button type="button" class="month-nav-btn" onclick="navigateCalendarMonth(1)" style="border: none; background: rgba(255, 255, 255, 0.6); color: #6366f1; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; border: 1px solid rgba(99, 102, 241, 0.15);"><i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                            <!-- Calendar Week Headers -->
+                            <div class="calendar-weekdays" style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 800; color: #64748b; letter-spacing: 0.5px; border-bottom: 1.5px solid rgba(0, 0, 0, 0.04); padding-bottom: 6px; margin-bottom: 8px;">
+                                <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+                            </div>
+                            <!-- Calendar Dates Grid -->
+                            <div class="calendar-days-grid" id="calendar-days-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;">
+                                <!-- Populated dynamically via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Selected Date Title -->
+                    <div id="schedule-selected-date-header" style="margin-top: 2px; margin-bottom: 10px; border-bottom: 1.5px dashed rgba(99, 102, 241, 0.15); padding-bottom: 8px;">
+                        <h3 style="font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; color: #475569; display: flex; align-items: center; gap: 8px; margin: 0;">
+                            <i class="fa-solid fa-calendar-day" style="color: #6366f1;"></i> <span id="schedule-date-subtitle">Lectures for Monday</span>
+                        </h3>
+                    </div>
+
+                    <!-- Lecture Cards Grid -->
+                    <div class="schedule-cards-container">
+                        <div class="schedule-grid" id="schedule-cards-grid">
+                            <!-- Rendered dynamically in JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB PANEL 5: MESSAGES (Workspace) -->
+            <div class="dashboard-panel" id="panel-messages">
+                <div class="messaging-workspace-grid">
+                    <!-- Left sidebar for selecting Direct Messages or Announcements -->
+                    <div class="messages-inbox-pane">
+                        <div class="inbox-pane-header">
+                            <h3>Communications</h3>
+                            <div class="messaging-tab-selectors">
+                                <button type="button" class="msg-tab-btn active" id="msg-tab-direct" onclick="switchMessageTab('direct')">
+                                    <i class="fa-solid fa-comment-dots"></i> Direct
+                                </button>
+                                <button type="button" class="msg-tab-btn" id="msg-tab-broadcast" onclick="switchMessageTab('broadcast')">
+                                    <i class="fa-solid fa-bullhorn"></i> Broadcasts
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="inbox-pane-actions" id="inbox-pane-actions-container" style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <button class="btn-msg-action" id="btn-compose-direct" onclick="openCreateMessageModal()" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #ffffff; padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.15); font-size: 13px;">
+                                <i class="fa-solid fa-pen-to-square"></i> New Message
+                            </button>
+                            <button class="btn-msg-action" id="btn-compose-broadcast" onclick="openCreateAnnouncementModal()" style="flex: 1; display: none; align-items: center; justify-content: center; gap: 8px; border: none; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #ffffff; padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.15); font-size: 13px;">
+                                <i class="fa-solid fa-bullhorn"></i> New Broadcast
+                            </button>
+                        </div>
+                        
+                        <div class="inbox-list-container" id="messages-inbox-list">
+                            <!-- Loaded dynamically via JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Right conversation pane -->
+                    <div class="messages-chat-pane" id="chat-conversation-window">
+                        <!-- Loaded dynamically via JS. Default state is empty-state prompt -->
+                        <div class="chat-empty-state">
+                            <i class="fa-solid fa-comments"></i>
+                            <h4>No Active Chat</h4>
+                            <p>Select a student direct conversation or view community bulletins from the inbox pane to begin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB PANEL 6: SETTINGS (Simulated) -->
+            <div class="dashboard-panel" id="panel-settings">
+                <div class="crud-card simulated-page-card">
+                    <div class="crud-card-header">
+                        <h2>System Configuration</h2>
+                    </div>
+                    <div class="simulated-list">
+                        <div class="simulated-item">
+                            <div class="simulated-details">
+                                <span class="simulated-title">Interactive Grading Scale</span>
+                                <span class="simulated-desc">Use GPA-based distributions (currently configured: 10-point scale)</span>
+                            </div>
+                            <button class="btn-glass-primary" style="padding: 6px 14px;">Modify</button>
+                        </div>
+                        <div class="simulated-item">
+                            <div class="simulated-details">
+                                <span class="simulated-title">Academic Session Settings</span>
+                                <span class="simulated-desc">Active term: Term 2 (2025-26)</span>
+                            </div>
+                            <button class="btn-glass-primary" style="padding: 6px 14px;">Modify</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL: ADD STUDENT -->
+    <div class="modal-overlay" id="add-student-modal">
+        <div class="modal-content" style="max-width: 480px;">
+            <button class="modal-close" onclick="closeAddStudentModal()">&times;</button>
+            <div class="portal-card-header">
+                <i class="fa-solid fa-user-plus" style="font-size: 32px; color: #4f46e5; margin-bottom: 12px;"></i>
+                <h3>Add New Student</h3>
+                <p>Register a student directly into mock database</p>
+            </div>
+            
+            <form id="add-student-form" onsubmit="submitAddStudent(event)">
+                <div class="form-group">
+                    <label for="reg-roll-number">ADMISSION ROLL NUMBER</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="reg-roll-number" class="form-control" placeholder="e.g. STU105" required>
+                        <i class="fa-solid fa-id-card input-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-name">FULL NAME</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="reg-name" class="form-control" placeholder="Enter student full name" required>
+                        <i class="fa-solid fa-user input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">EMAIL ID</label>
+                    <div class="input-with-icon">
+                        <input type="email" id="reg-email" class="form-control" placeholder="Enter parent/student email" required>
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-class">CLASS & STREAM SECTION</label>
+                    <div class="input-with-icon">
+                        <select id="reg-class" class="form-control" style="padding-left: 48px;" required>
+                            <option value="Class 10-A">Class 10-A (General Stream)</option>
+                            <option value="Class 12-B">Class 12-B (Science/CS Stream)</option>
+                        </select>
+                        <i class="fa-solid fa-school input-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-password">PASSWORD</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="reg-password" class="form-control" placeholder="Set student password" required>
+                        <i class="fa-solid fa-lock input-icon"></i>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-block">
+                    <span>Register Student</span> <i class="fa-solid fa-check"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: EDIT MARKS WIZARD -->
+    <div class="modal-overlay" id="edit-marks-modal">
+        <div class="modal-content" style="max-width: 480px;">
+            <button class="modal-close" onclick="closeEditMarksModal()">&times;</button>
+            <div class="portal-card-header">
+                <i class="fa-solid fa-pen-to-square" style="font-size: 32px; color: #4f46e5; margin-bottom: 12px;"></i>
+                <h3>Update Marks Wizard</h3>
+                <p>Assign subject scores for <strong id="edit-student-name">Student</strong></p>
+            </div>
+            
+            <form id="edit-marks-form" onsubmit="submitEditMarks(event)">
+                <!-- Target student hidden parameter -->
+                <input type="hidden" id="edit-roll-number">
+
+                <!-- Dynamic inputs load here -->
+                <div class="subject-marks-list" id="edit-subjects-container"></div>
+                
+                <button type="submit" class="btn-primary btn-block">
+                    <span>Save Score Updates</span> <i class="fa-solid fa-floppy-disk"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CREATE QUIZ -->
+    <div class="modal-overlay" id="modal-create-quiz">
+        <div class="modal-content" style="max-width: 550px;">
+            <button class="modal-close" onclick="closeCreateQuizModal()">&times;</button>
+            <div class="portal-card-header">
+                <i class="fa-solid fa-circle-question" style="font-size: 32px; color: #6366f1; margin-bottom: 12px;"></i>
+                <h3>Draft Dynamic Course Quiz</h3>
+                <p>Create a multiple-choice quiz for the active subject</p>
+            </div>
+            
+            <form id="create-quiz-form" onsubmit="submitCreateQuiz(event)">
+                <div class="form-group">
+                    <label for="quiz-title">QUIZ TITLE</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="quiz-title" class="form-control" placeholder="e.g. Quiz 3: Neural Networks Basics" required>
+                        <i class="fa-solid fa-heading input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="quiz-questions-count">NUMBER OF QUESTIONS</label>
+                        <div class="input-with-icon">
+                            <input type="number" id="quiz-questions-count" class="form-control" min="0" max="50" value="0" required readonly>
+                            <i class="fa-solid fa-list-ol input-icon"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="quiz-time-limit">TIME LIMIT (MINUTES)</label>
+                        <div class="input-with-icon">
+                            <input type="number" id="quiz-time-limit" class="form-control" min="1" max="180" value="15" required>
+                            <i class="fa-solid fa-stopwatch input-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="quiz-questions-builder-container" style="margin-top: 15px;">
+                    <label style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span>QUESTIONS BUILDER</span>
+                        <span style="font-size: 11px; color: #6366f1; font-weight: bold;">(Create custom MCQs)</span>
+                    </label>
+                    <div id="quiz-questions-list-builder" style="max-height: 200px; overflow-y: auto; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; padding-right: 5px; border: 1px dashed rgba(99, 102, 241, 0.2); padding: 10px; border-radius: 12px; background: rgba(99, 102, 241, 0.01);">
+                        <!-- Question blocks added here dynamically -->
+                        <div class="quiz-builder-empty-state" style="text-align: center; color: #64748b; padding: 20px; font-size: 12.5px;">
+                            <i class="fa-solid fa-folder-open" style="font-size: 20px; margin-bottom: 5px; display: block; color: #cbd5e1;"></i>
+                            No questions added yet. Click below to add your first question!
+                        </div>
+                    </div>
+                    <button type="button" class="btn-glass-primary" onclick="addQuestionToQuizBuilder()" style="width: 100%; justify-content: center; font-size: 12.5px; padding: 10px; background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.15); color: #6366f1;">
+                        <i class="fa-solid fa-plus"></i> Add Question to Quiz
+                    </button>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-block" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); border: none; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3); margin-top: 20px;">
+                    <span>Publish Quiz to Course</span> <i class="fa-solid fa-check"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CREATE ASSIGNMENT -->
+    <div class="modal-overlay" id="modal-create-assignment">
+        <div class="modal-content" style="max-width: 550px;">
+            <button class="modal-close" onclick="closeCreateAssignmentModal()">&times;</button>
+            <div class="portal-card-header">
+                <i class="fa-solid fa-file-signature" style="font-size: 32px; color: #8b5cf6; margin-bottom: 12px;"></i>
+                <h3>Draft Course Assignment</h3>
+                <p>Publish an assignment descriptor and upload guidelines</p>
+            </div>
+            
+            <form id="create-assignment-form" onsubmit="submitCreateAssignment(event)">
+                <div class="form-group">
+                    <label for="assignment-title">ASSIGNMENT TITLE</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="assignment-title" class="form-control" placeholder="e.g. Assignment 2: Backpropagation Coding" required>
+                        <i class="fa-solid fa-heading input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="assignment-deadline">SUBMISSION DEADLINE</label>
+                        <div class="input-with-icon">
+                            <input type="date" id="assignment-deadline" class="form-control" required>
+                            <i class="fa-solid fa-calendar-day input-icon"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignment-marks">TOTAL MARKS</label>
+                        <div class="input-with-icon">
+                            <input type="number" id="assignment-marks" class="form-control" min="1" max="500" value="100" required>
+                            <i class="fa-solid fa-award input-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>ATTACH FILE (SIMULATED DRAG-AND-DROP)</label>
+                    <div class="file-drop-area" id="assignment-file-drop" style="border: 2px dashed rgba(139, 92, 246, 0.4); border-radius: 12px; padding: 20px; text-align: center; background: rgba(139, 92, 246, 0.02); cursor: pointer; transition: all 0.3s ease;">
+                        <i class="fa-solid fa-cloud-arrow-up" style="font-size: 28px; color: #8b5cf6; margin-bottom: 8px;"></i>
+                        <p style="margin: 0; font-size: 13px; font-weight: 600; color: #4b5563;">Drag & Drop or Click to Upload PDF/ZIP</p>
+                        <p style="margin: 4px 0 0 0; font-size: 11px; color: #9ca3af;">Maximum size: 25MB (Simulated)</p>
+                        <input type="file" id="assignment-file-input" style="display: none;">
+                    </div>
+                    <div id="selected-file-indicator" style="display: none; align-items: center; justify-content: space-between; margin-top: 10px; background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2); padding: 8px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: #6d28d9;">
+                        <span id="uploaded-file-name"><i class="fa-solid fa-file-pdf"></i> descriptor.pdf</span>
+                        <a onclick="removeSelectedAssignmentFile()" style="cursor: pointer; color: #ef4444; font-size: 14px;"><i class="fa-solid fa-circle-xmark"></i></a>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-block" style="background: linear-gradient(135deg, #8b5cf6, #ec4899); border: none; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3); margin-top: 20px;">
+                    <span>Publish Assignment</span> <i class="fa-solid fa-check"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: SCHEDULE EXTRA CLASS -->
+    <div class="modal-overlay" id="modal-schedule-class">
+        <div class="modal-content" style="max-width: 480px;">
+            <button class="modal-close" onclick="closeScheduleClassModal()">&times;</button>
+            <div class="portal-card-header">
+                <i class="fa-solid fa-calendar-plus" style="font-size: 32px; color: #6366f1; margin-bottom: 12px;"></i>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: #0c4a6e; margin: 0 0 5px 0;">Schedule Extra Class</h3>
+                <p style="font-size: 13px; color: #64748b; font-weight: 600; margin: 0;">Add a new dynamic lecture slot to your weekly academic planner</p>
+            </div>
+            
+            <form id="schedule-class-form" onsubmit="submitScheduleClass(event)">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="sched-course" style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">SELECT SUBJECT / COURSE</label>
+                    <div class="input-with-icon" style="position: relative;">
+                        <select id="sched-course" class="form-control" style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box;" required>
+                            <!-- Populated dynamically via JS -->
+                        </select>
+                        <i class="fa-solid fa-book input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #6366f1;"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="sched-day" style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">WEEKDAY</label>
+                    <div class="input-with-icon" style="position: relative;">
+                        <select id="sched-day" class="form-control" style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box;" required>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                        </select>
+                        <i class="fa-solid fa-calendar-day input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #6366f1;"></i>
+                    </div>
+                </div>
+
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div class="form-group">
+                        <label for="sched-start-time" style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">START TIME</label>
+                        <div class="input-with-icon" style="position: relative;">
+                            <input type="time" id="sched-start-time" class="form-control" style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box;" required>
+                            <i class="fa-solid fa-clock input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #6366f1;"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sched-end-time" style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">END TIME</label>
+                        <div class="input-with-icon" style="position: relative;">
+                            <input type="time" id="sched-end-time" class="form-control" style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box;" required>
+                            <i class="fa-solid fa-clock input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #6366f1;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="sched-room" style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">ROOM LOCATION</label>
+                    <div class="input-with-icon" style="position: relative;">
+                        <input type="text" id="sched-room" class="form-control" placeholder="e.g. Room 402, Lab 1" style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box;" required>
+                        <i class="fa-solid fa-location-dot input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #6366f1;"></i>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-block" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); border: none; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3); width: 100%; height: 46px; border-radius: 12px; color: #ffffff; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span>Schedule Lecture</span> <i class="fa-solid fa-check"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- OVERLAY: LIVE CLASS STREAM SIMULATOR -->
+    <div class="live-session-overlay" id="modal-live-class">
+        <div class="live-session-card">
+            <div class="live-badge">
+                <span class="live-pulse-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block;"></span>
+                <span>LIVE SESSION</span>
+            </div>
+            
+            <h3 id="live-class-course-title" style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: #0c4a6e; margin: 0 0 5px 0;">BO CDA 104: Programming & Data Structures</h3>
+            <p style="font-size: 13.5px; font-weight: 600; color: #64748b; margin: 0;">Interactive Virtual Lecture Broadcast</p>
+            
+            <div class="live-timer" id="live-class-timer">00:00</div>
+            
+            <div class="streaming-waves">
+                <div class="stream-bar"></div>
+                <div class="stream-bar"></div>
+                <div class="stream-bar"></div>
+                <div class="stream-bar"></div>
+                <div class="stream-bar"></div>
+            </div>
+            
+            <div class="connected-students-panel">
+                <div class="connected-students-title">
+                    <i class="fa-solid fa-users" style="color: #6366f1;"></i> Connected Students (<span id="connected-count">0</span>)
+                </div>
+                <div id="live-connected-list">
+                    <!-- Dynamic timeline rows of student connections e.g. "Kabir Mehta joined the class" -->
+                </div>
+            </div>
+            
+            <button onclick="stopLiveClassSimulation()" class="btn-primary" style="background: linear-gradient(135deg, #ef4444, #f43f5e) !important; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3) !important; border: none; padding: 12px 30px; font-weight: 700; border-radius: 12px; width: 100%;">
+                <i class="fa-solid fa-phone-slash"></i> Terminate Class Session
+    <!-- MODAL: CREATE MESSAGE / CHAT START -->
+    <div class="modal-overlay" id="modal-create-message">
+        <div class="modal-content" style="max-width: 480px;">
+            <button class="modal-close" onclick="closeCreateMessageModal()">&times;</button>
+            <div class="portal-card-header">
+                <i class="fa-solid fa-comment-medical" style="font-size: 32px; color: #6366f1; margin-bottom: 12px;"></i>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: #0c4a6e; margin: 0 0 5px 0;">Start Direct Message</h3>
+                <p style="font-size: 13px; color: #64748b; font-weight: 600; margin: 0;">Select a student and send an introductory message</p>
+            </div>
+            
+            <form id="create-message-form" onsubmit="submitCreateMessage(event)">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="msg-recipient" style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">RECIPIENT STUDENT</label>
+                    <div class="input-with-icon" style="position: relative;">
+                        <select id="msg-recipient" class="form-control" style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box;" required>
+                            <!-- Populated dynamically from cachedStudents in JS -->
+                        </select>
+                        <i class="fa-solid fa-user-graduate input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #6366f1;"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="msg-body" style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">MESSAGE TEXT</label>
+                    <div class="input-with-icon" style="position: relative;">
+                        <textarea id="msg-body" class="form-control" rows="4" placeholder="Type your message here..." style="padding: 12px 12px 12px 48px; width: 100%; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box; resize: none; font-family: inherit;" required></textarea>
+                        <i class="fa-solid fa-pen input-icon" style="position: absolute; left: 16px; top: 22px; transform: translateY(-50%); color: #6366f1;"></i>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-block" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); border: none; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3); width: 100%; height: 46px; border-radius: 12px; color: #ffffff; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CREATE BROADCAST ANNOUNCEMENT -->
+    <div class="modal-overlay" id="modal-create-announcement">
+        <div class="modal-content" style="max-width: 480px;">
+            <button class="modal-close" onclick="closeCreateAnnouncementModal()">&times;</button>
+            <div class="portal-card-header">
+                <i class="fa-solid fa-bullhorn" style="font-size: 32px; color: #8b5cf6; margin-bottom: 12px;"></i>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: #0c4a6e; margin: 0 0 5px 0;">New Announcement</h3>
+                <p style="font-size: 13px; color: #64748b; font-weight: 600; margin: 0;">Broadcast a notification bulletin to specific class sections</p>
+            </div>
+            
+            <form id="create-announcement-form" onsubmit="submitCreateAnnouncement(event)">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="ann-target-class" style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">TARGET SECTION</label>
+                    <div class="input-with-icon" style="position: relative;">
+                        <select id="ann-target-class" class="form-control" style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box;" required>
+                            <option value="all">📁 All Registered Students</option>
+                            <option value="Class 10-A">Class 10-A (General Stream)</option>
+                            <option value="Class 12-B">Class 12-B (Science/CS Stream)</option>
+                        </select>
+                        <i class="fa-solid fa-school input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #8b5cf6;"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="ann-title" style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">ANNOUNCEMENT TITLE</label>
+                    <div class="input-with-icon" style="position: relative;">
+                        <input type="text" id="ann-title" class="form-control" placeholder="e.g. Lab Report Submission Deadline Extension" style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box;" required>
+                        <i class="fa-solid fa-heading input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #8b5cf6;"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="ann-desc" style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">BULLETIN TEXT</label>
+                    <div class="input-with-icon" style="position: relative;">
+                        <textarea id="ann-desc" class="form-control" rows="4" placeholder="Describe the announcement in detail..." style="padding: 12px 12px 12px 48px; width: 100%; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box; resize: none; font-family: inherit;" required></textarea>
+                        <i class="fa-solid fa-align-left input-icon" style="position: absolute; left: 16px; top: 22px; transform: translateY(-50%); color: #8b5cf6;"></i>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-block" style="background: linear-gradient(135deg, #8b5cf6, #ec4899); border: none; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3); width: 100%; height: 46px; border-radius: 12px; color: #ffffff; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span>Publish Broadcast</span> <i class="fa-solid fa-check"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toasts Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JS Scripts -->
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academix - Student Result Management System</title>
+    
+    <!-- CSS imports -->
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Premium Animated Background Blobs -->
+    <div class="bg-blob-container">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header id="main-header">
+        <a href="/" class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">Academix<span>SRMS</span></div>
+        </a>
+        <button class="mobile-nav-toggle" onclick="toggleIndexNav()"><i class="fa-solid fa-bars"></i></button>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="#features"><i class="fa-solid fa-star"></i> Features</a></li>
+                <li><a href="/student/auth"><i class="fa-solid fa-user-graduate"></i> Student Portal</a></li>
+                <li><a href="/teacher/auth" class="btn-nav-login"><i class="fa-solid fa-lock"></i> Teacher Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="badge-new">
+                <span class="badge-dot"></span>
+                <span>Sparkling New 2026 Academic Suite</span>
+            </div>
+            <h1 class="hero-title">
+                Manage & Analyze Student Results <span>Effortlessly.</span>
+            </h1>
+            <p class="hero-desc">
+                Welcome to Academix, the ultimate Next-Gen Student Result Management System. Designed for modern institutions, we offer separate customized gateways with Login and Registration flows for both Students and Teachers.
+            </p>
+            <div class="hero-ctas">
+                <a href="/student/auth" class="btn-primary">
+                    <i class="fa-solid fa-user-graduate"></i> Student Gateway
+                </a>
+                <a href="/teacher/auth" class="btn-secondary">
+                    <i class="fa-solid fa-user-shield"></i> Teacher Gateway
+                </a>
+            </div>
+        </div>
+
+        <!-- Glassmorphism Preview Mockup Card on Hero -->
+        <div class="hero-visual">
+            <div class="glass-preview-card">
+                <div class="preview-header">
+                    <div class="preview-title">
+                        <i class="fa-solid fa-chart-column" style="color: var(--brand-primary);"></i>
+                        <span>Admin Console Preview</span>
+                    </div>
+                    <div class="preview-status">
+                        <span class="badge-dot" style="background-color: var(--success); width: 5px; height: 5px;"></span>
+                        <span>Active System</span>
+                    </div>
+                </div>
+
+                <!-- Mini Metric Row -->
+                <div class="preview-grid">
+                    <div class="preview-metric">
+                        <div class="label">Students</div>
+                        <div class="val">140+</div>
+                    </div>
+                    <div class="preview-metric">
+                        <div class="label">Pass %</div>
+                        <div class="val" style="color: var(--success);">94.8%</div>
+                    </div>
+                    <div class="preview-metric">
+                        <div class="label">Average</div>
+                        <div class="val" style="color: var(--warning);">82.6%</div>
+                    </div>
+                </div>
+
+                <!-- Mini Student list mockup -->
+                <div class="preview-list">
+                    <div class="preview-item">
+                        <div class="preview-item-info">
+                            <div class="preview-avatar">AS</div>
+                            <div>
+                                <span class="preview-name">Aarav Sharma</span>
+                                <span class="preview-class">Class 10-A</span>
+                            </div>
+                        </div>
+                        <span class="preview-score">91.0%</span>
+                    </div>
+
+                    <div class="preview-item">
+                        <div class="preview-item-info">
+                            <div class="preview-avatar" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">AI</div>
+                            <div>
+                                <span class="preview-name">Ananya Iyer</span>
+                                <span class="preview-class">Class 10-A</span>
+                            </div>
+                        </div>
+                        <span class="preview-score" style="color: var(--brand-primary);">84.2%</span>
+                    </div>
+
+                    <div class="preview-item" style="opacity: 0.6;">
+                        <div class="preview-item-info">
+                            <div class="preview-avatar" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">KM</div>
+                            <div>
+                                <span class="preview-name">Kabir Mehta</span>
+                                <span class="preview-class">Class 12-B</span>
+                            </div>
+                        </div>
+                        <span class="preview-score">92.0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Showcase Grid -->
+    <section class="features-section" id="features">
+        <span class="section-tag">Designed for Performance</span>
+        <h2 class="section-title">Built to Empower Education</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h4>Real-time Grade Analytics</h4>
+                <p>Interactive reports built with rich performance charts. Observe subject breakdowns, score percentiles, and developmental metrics seamlessly.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-users-gear"></i></div>
+                <h4>Administrative Simplicity</h4>
+                <p>Adding students, formatting classes, and registering test scores are streamlined. No database complications, just smooth operation.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                <h4>Instant Report Printing</h4>
+                <p>Clean layout optimized perfectly for digital exports and physical prints. High-resolution transcripts, ready with a single click.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">
+            <div class="logo-icon" style="width: 32px; height: 32px; font-size: 16px;"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text" style="font-size: 18px;">Academix<span>SRMS</span></div>
+        </div>
+        <p class="footer-text">&copy; 2026 Academix. Crafted with excellence for educational portals.</p>
+    </footer>
+
+    <!-- Toasts Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JS Scripts -->
+    <script>
+        // Soft scrolling headers
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+<script>
+function toggleIndexNav() {
+    const navLinks = document.querySelector('.nav-links');
+    if (navLinks) navLinks.classList.toggle('active');
+}
+</script>
+</html>
+

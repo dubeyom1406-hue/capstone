@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal Gateway | Academix</title>
+    
+    <!-- CSS imports -->
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/student_auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Premium Animated Background Blobs -->
+    <div class="bg-blob-container">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header id="main-header" style="background: rgba(240, 247, 255, 0.4);">
+        <a href="/" class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">Academix<span>SRMS</span></div>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="/student/auth" class="active"><i class="fa-solid fa-user-graduate"></i> Student Portal</a></li>
+                <li><a href="/teacher/auth" class="btn-nav-login"><i class="fa-solid fa-lock"></i> Teacher Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Authentication Section with Sliding Sign-In / Sign-Up Panels -->
+    <section class="sliding-auth-wrapper">
+        <div class="sliding-auth-container" id="auth-container">
+            
+            <!-- REGISTER FORM SIDE (Left static container, gets active when sliding) -->
+            <div class="form-side-container register-side" id="side-register">
+                <div class="portal-card-header">
+                    <div class="logo-icon" style="width: 50px; height: 50px; font-size: 24px; margin: 0 auto 12px; background: rgba(37, 99, 235, 0.1); color: var(--brand-primary);"><i class="fa-solid fa-user-plus"></i></div>
+                    <h3>Create Account</h3>
+                    <p>Register as a student to analyze your grade sheet</p>
+                </div>
+                
+                <form id="student-register-form">
+                    <div class="form-group">
+                        <label for="reg-roll">ROLL NUMBER</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="reg-roll" class="form-control" placeholder="e.g. STU105" required autocomplete="off">
+                            <i class="fa-solid fa-id-badge input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-name">FULL NAME</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="reg-name" class="form-control" placeholder="Enter full legal name" required autocomplete="off">
+                            <i class="fa-solid fa-user input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-email">EMAIL ID</label>
+                        <div class="input-with-icon">
+                            <input type="email" id="reg-email" class="form-control" placeholder="Enter student/parent email" required autocomplete="off">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-class">CLASS & STREAM SECTION</label>
+                        <div class="input-with-icon">
+                            <select id="reg-class" class="form-control" style="padding-left: 48px;" required>
+                                <option value="Class 10-A">Class 10-A (General Stream)</option>
+                                <option value="Class 12-B">Class 12-B (Science/CS Stream)</option>
+                            </select>
+                            <i class="fa-solid fa-school input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">PASSWORD</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="reg-password" class="form-control" placeholder="Create secure password" required autocomplete="off">
+                            <i class="fa-solid fa-key input-icon"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">
+                        <span>Register & Sign In</span> <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </form>
+                
+                <div class="auth-helper-text">
+                    <span>Already registered?</span>
+                    <button class="btn-link" onclick="toggleAuthSlide('login')">Sign In</button>
+                </div>
+            </div>
+
+            <!-- LOGIN FORM SIDE (Right static container, active by default) -->
+            <div class="form-side-container login-side" id="side-login">
+                <div class="portal-card-header">
+                    <div class="logo-icon" style="width: 50px; height: 50px; font-size: 24px; margin: 0 auto 12px;"><i class="fa-solid fa-user-graduate"></i></div>
+                    <h3>Student Sign In</h3>
+                    <p>Access your dashboard and download official transcripts</p>
+                </div>
+                
+                <form id="student-login-form">
+                    <div class="form-group">
+                        <label for="login-roll">ADMISSION ROLL NUMBER</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="login-roll" class="form-control" placeholder="e.g. STU101" required autocomplete="off">
+                            <i class="fa-solid fa-address-card input-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">PASSWORD</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="login-password" class="form-control" placeholder="Enter password (password123)" required autocomplete="off">
+                            <i class="fa-solid fa-key input-icon"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">
+                        <span>Log In to Dashboard</span> <i class="fa-solid fa-right-to-bracket"></i>
+                    </button>
+                </form>
+                
+                <div class="auth-helper-text">
+                    <span>New User?</span>
+                    <button class="btn-link" onclick="toggleAuthSlide('register')">Register here</button>
+                </div>
+            </div>
+
+            <!-- DYNAMIC SLIDING PHOTO OVERLAY -->
+            <div class="photo-side-overlay" id="photo-overlay">
+                <div class="overlay-inner">
+                    <!-- Overlay Panel Right (Visible during Login flow - prompts to register) -->
+                    <div class="overlay-panel overlay-right">
+                        <div class="overlay-content">
+                            <div class="overlay-brand-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                            <h2>Analyze Your Grades</h2>
+                            <p>Unlock custom radar score breakdowns, verify pass thresholds, and download formal grade cards.</p>
+                            <button class="btn-outline-light" onclick="toggleAuthSlide('register')">New User? Register</button>
+                        </div>
+                    </div>
+                    <!-- Overlay Panel Left (Visible during Register flow - prompts to login) -->
+                    <div class="overlay-panel overlay-left">
+                        <div class="overlay-content">
+                            <div class="overlay-brand-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                            <h2>Welcome back!</h2>
+                            <p>To view your performance scores, please sign in with your student credentials.</p>
+                            <button class="btn-outline-light" onclick="toggleAuthSlide('login')">Sign In</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">
+            <div class="logo-icon" style="width: 32px; height: 32px; font-size: 16px;"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text" style="font-size: 18px;">Academix<span>SRMS</span></div>
+        </div>
+        <p class="footer-text">&copy; 2026 Academix. Crafted with excellence for educational portals.</p>
+    </footer>
+
+    <!-- Toasts Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JS Scripts -->
+    <script src="/static/js/student_auth.js"></script>
+</body>
+</html>
+

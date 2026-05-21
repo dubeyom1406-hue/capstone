@@ -1,0 +1,725 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proctored Assessment | {{ quiz.title }}</title>
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            overflow-y: auto;
+        }
+
+        .proctor-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        @media (max-width: 900px) {
+            .proctor-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glass Cards */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .proctor-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Camera Box */
+        .webcam-container {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .webcam-feed {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1); /* mirror feed */
+        }
+
+        .webcam-overlay-pill {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(16, 185, 129, 0.85);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            backdrop-filter: blur(4px);
+        }
+
+        .webcam-overlay-pill.danger {
+            background: rgba(239, 68, 68, 0.85);
+        }
+
+        .webcam-status-text {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.6);
+            color: rgba(255,255,255,0.9);
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        /* Question Block Styles */
+        .quiz-question-container {
+            margin-top: 20px;
+            min-height: 250px;
+        }
+
+        .q-number {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--brand-primary);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .q-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14.5px;
+            font-weight: 500;
+        }
+
+        .option-card:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-2px);
+            border-color: rgba(92, 124, 250, 0.3);
+        }
+
+        .option-card.selected {
+            background: linear-gradient(135deg, rgba(92, 124, 250, 0.1), rgba(99, 102, 241, 0.15));
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+            box-shadow: 0 4px 12px rgba(92, 124, 250, 0.05);
+        }
+
+        .option-letter {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(92, 124, 250, 0.1);
+            color: var(--brand-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .option-card.selected .option-letter {
+            background: var(--brand-primary);
+            color: white;
+        }
+
+        /* Camera Modal Overlay */
+        .camera-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .camera-overlay-card {
+            background: white;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .camera-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(92, 124, 250, 0.1);
+            color: var(--brand-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(92,124,250,0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(92,124,250,0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(92,124,250,0); }
+        }
+
+        /* Timer and Progress */
+        .timer-val {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer-warning {
+            color: var(--danger) !important;
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(2px); }
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(0,0,0,0.06);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 12px 0 20px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--brand-primary), #6366f1);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Dialog overlays */
+        .fullscreen-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            z-index: 11000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .dialog-card {
+            background: white;
+            border-radius: 20px;
+            max-width: 460px;
+            width: 100%;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .dialog-icon {
+            font-size: 48px;
+            color: var(--danger);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body class="student-srms-shell">
+
+    <!-- Premium Animated Background Blobs -->
+    <div class="bg-blob-container">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+    </div>
+
+    <!-- Camera Permission Screen -->
+    <div id="camera-overlay" class="camera-overlay">
+        <div class="camera-overlay-card">
+            <div class="camera-icon">
+                <i class="fa-solid fa-video"></i>
+            </div>
+            <h2 style="font-family:var(--font-heading); margin-bottom:12px;">Webcam Proctoring Verification</h2>
+            <p style="color:var(--text-muted); font-size:14px; margin-bottom:30px; line-height:1.6;">
+                This exam is fully proctored. You must grant camera access to verify your identity. The camera feed is processed locally in your browser.
+            </p>
+            <button onclick="requestCameraAccess()" class="btn-primary" style="margin:0 auto;">
+                <i class="fa-solid fa-camera"></i> Grant Access &amp; Start Exam
+            </button>
+            <p id="camera-error" style="color:var(--danger); font-size:13px; font-weight:600; margin-top:16px; display:none;">
+                <i class="fa-solid fa-circle-exclamation"></i> Camera permission was denied. Please allow it in settings.
+            </p>
+        </div>
+    </div>
+
+    <!-- Auto Submit Modal (Tab Switch Alert) -->
+    <div id="auto-submit-dialog" class="fullscreen-dialog" style="display:none;">
+        <div class="dialog-card">
+            <div class="dialog-icon">
+                <i class="fa-solid fa-circle-exclamation fa-beat"></i>
+            </div>
+            <h2 style="margin-bottom:12px;">Exam Auto-Submitted</h2>
+            <p style="color:var(--text-muted); font-size:14.5px; margin-bottom:24px; line-height:1.6;">
+                A tab switch or window focus loss was detected. Under strict proctoring guidelines, this action triggered an automatic submission of your assessment.
+            </p>
+            <button onclick="exitExam()" class="btn-primary" style="margin: 0 auto; background: var(--danger);">
+                <i class="fa-solid fa-right-from-bracket"></i> Return to Dashboard
+            </button>
+        </div>
+    </div>
+
+    <!-- Finished Screen -->
+    <div id="finish-dialog" class="fullscreen-dialog" style="display:none;">
+        <div class="dialog-card">
+            <div class="dialog-icon" style="color:var(--success);">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2 style="margin-bottom:12px;">Assessment Submitted</h2>
+            <p style="color:var(--text-muted); font-size:14.5px; margin-bottom:24px; line-height:1.6;">
+                Your answers have been securely recorded. You scored <strong id="result-pct">0%</strong>. Your dashboard marks and submission states have been updated.
+            </p>
+            <button onclick="exitExam()" class="btn-primary" style="margin: 0 auto;">
+                <i class="fa-solid fa-house"></i> Done
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Layout -->
+    <div class="proctor-layout">
+        
+        <!-- Left: Quiz Sheet -->
+        <main class="glass-panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+                <!-- Exam Title and Header -->
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid rgba(0,0,0,0.06); padding-bottom:16px; margin-bottom:20px;">
+                    <div>
+                        <span style="font-size:11px; font-weight:700; background:rgba(92,124,250,0.1); color:var(--brand-primary); padding:4px 8px; border-radius:6px; text-transform:uppercase;">
+                            {{ quiz.course_code }} · {{ quiz.target_subject }}
+                        </span>
+                        <h1 style="font-size:22px; color:var(--text-main); margin-top:6px;">{{ quiz.title }}</h1>
+                    </div>
+                </div>
+
+                <!-- Progress Header -->
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:13.5px; font-weight:600; color:var(--text-muted);">
+                    <span>Progress: Question <span id="current-q-num">1</span> of {{ quiz.questions }}</span>
+                    <span id="answered-badge" style="color:var(--brand-primary);">0 Answered</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="quiz-progress-bar" class="progress-bar-fill"></div>
+                </div>
+
+                <!-- Questions Content Area -->
+                <div class="quiz-question-container" id="quiz-question-area">
+                    <!-- Loaded dynamically via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Controls Footer -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:40px; border-top:1px solid rgba(0,0,0,0.06); padding-top:20px;">
+                <span style="font-size:12px; color:var(--text-muted); font-weight:500;">
+                    <i class="fa-solid fa-circle-info"></i> Auto-saves answers.
+                </span>
+                <button id="next-btn" class="btn-primary" onclick="nextQuestion()">
+                    Next Question &nbsp;<i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </main>
+
+        <!-- Right: Proctor Sidebar -->
+        <aside class="proctor-sidebar">
+            
+            <!-- Video Monitoring Box -->
+            <div class="glass-panel" style="padding: 20px;">
+                <h3 style="font-size:14px; text-transform:uppercase; font-weight:700; color:var(--text-muted); margin-bottom:12px; letter-spacing:0.5px;">
+                    Proctored Session
+                </h3>
+                <div class="webcam-container">
+                    <div id="monitoring-badge" class="webcam-overlay-pill">
+                        <i class="fa-solid fa-circle-dot" style="animation: flash 1s infinite alternate;"></i> Live feed
+                    </div>
+                    <video id="webcam" class="webcam-feed" autoplay playsinline muted></video>
+                    <div class="webcam-status-text">
+                        <i class="fa-solid fa-shield-halved"></i> AI monitoring active
+                    </div>
+                </div>
+                <div style="margin-top:14px; font-size:13px; font-weight:500; color:var(--text-main); display:flex; align-items:center; gap:8px;">
+                    <div style="width:8px; height:8px; border-radius:50%; background:var(--success);"></div>
+                    Candidate: {{ student.name }} ({{ student.roll_number }})
+                </div>
+            </div>
+
+            <!-- Timer and info -->
+            <div class="glass-panel" style="padding:20px;">
+                <h3 style="font-size:14px; text-transform:uppercase; font-weight:700; color:var(--text-muted); margin-bottom:8px; letter-spacing:0.5px;">
+                    Time Remaining
+                </h3>
+                <div class="timer-val" id="countdown-timer">
+                    <i class="fa-regular fa-clock"></i> <span id="timer-text">--:--</span>
+                </div>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:8px; line-height:1.5;">
+                    Do not close or switch browser tabs. Switching tabs will trigger auto-submission.
+                </p>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Script block -->
+    <script>
+        // Quiz simulator parameters
+        const quizId = '{{ quiz.id }}';
+        const numQuestions = parseInt('{{ quiz.questions }}') || 5;
+        const totalMinutes = parseInt('{{ quiz.timeLimit }}') || 10;
+        const quizSubject = '{{ quiz.target_subject }}';
+
+        // Question bank (identical to student.js)
+        const QUESTION_BANK = {
+            'Computer Science': [
+                { q: 'Which data structure uses LIFO ordering?',         opts: ['Queue','Stack','Heap','Graph'],    ans: 1 },
+                { q: 'What is the time complexity of binary search?',    opts: ['O(n)','O(log n)','O(n²)','O(1)'], ans: 1 },
+                { q: 'Which keyword is used to define a class in Python?',opts: ['def','class','struct','object'],  ans: 1 },
+                { q: 'What does OOP stand for?',                         opts: ['Object Oriented Programming','Open Oriented Protocol','Only One Program','Object Output Process'], ans: 0 },
+                { q: 'Which is NOT a Python data type?',                 opts: ['list','tuple','char','dict'],       ans: 2 },
+                { q: 'A linked list node contains:',                     opts: ['Only data','Only pointer','Data and pointer','Neither'], ans: 2 },
+                { q: 'Recursion requires a _____ condition to terminate.',opts: ['looping','base','branch','exit'],  ans: 1 },
+                { q: 'What is the output of 2**10 in Python?',           opts: ['20','1024','512','100'],            ans: 1 },
+            ],
+            'Mathematics': [
+                { q: 'What is the derivative of sin(x)?',                opts: ['cos(x)','-cos(x)','tan(x)','-sin(x)'], ans: 0 },
+                { q: 'The integral of 1/x is:',                          opts: ['x','ln|x|','1/x²','x²'],           ans: 1 },
+                { q: 'What is the rank of a 3×3 identity matrix?',       opts: ['0','1','2','3'],                   ans: 3 },
+                { q: 'The Jacobi method is used to solve:',              opts: ['Differential equations','Linear systems','Integrals','Polynomials'], ans: 1 },
+                { q: 'Floating point errors arise due to:',              opts: ['RAM overflow','Finite precision','Power failure','Rounding up always'], ans: 1 },
+                { q: 'What is √(-1) called?',                            opts: ['Real number','Imaginary unit','Undefined','Zero'], ans: 1 },
+                { q: 'For A·x = b, Gaussian elimination provides:',      opts: ['Eigenvalues','Solutions for x','Inverse of A','Determinant'], ans: 1 },
+                { q: 'Convergence in Jacobi method requires:',           opts: ['Any matrix','Diagonal dominance','Symmetric matrix','Positive values'], ans: 1 },
+            ],
+            'default': [
+                { q: 'Which planet is closest to the Sun?',              opts: ['Venus','Earth','Mercury','Mars'],  ans: 2 },
+                { q: 'Water boils at ___ °C at standard pressure.',      opts: ['90','95','100','110'],              ans: 2 },
+                { q: 'The atomic number of Carbon is:',                  opts: ['4','6','8','12'],                   ans: 1 },
+                { q: 'Who discovered Penicillin?',                       opts: ['Curie','Fleming','Darwin','Newton'],ans: 1 },
+                { q: 'The powerhouse of the cell is:',                   opts: ['Nucleus','Ribosome','Mitochondria','Golgi'], ans: 2 },
+            ]
+        };
+
+        // Initialize state
+        let stream = null;
+        let selectedQuestions = [];
+        let currentQIdx = 0;
+        let userAnswers = {}; // qIdx -> selectedOptionIdx
+        let timerInterval = null;
+        let timeRemainingSeconds = totalMinutes * 60;
+        let activeExam = false;
+        let examSubmitted = false;
+
+        // Shuffle & setup questions
+        function setupQuestions() {
+            const bank = QUESTION_BANK[quizSubject] || QUESTION_BANK['default'];
+            const shuffled = shuffle([...bank]);
+            selectedQuestions = shuffled.slice(0, Math.min(numQuestions, bank.length));
+        }
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Camera helper
+        function requestCameraAccess() {
+            const errorEl = document.getElementById('camera-error');
+            errorEl.style.display = 'none';
+
+            navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 } })
+                .then(mediaStream => {
+                    stream = mediaStream;
+                    const videoEl = document.getElementById('webcam');
+                    videoEl.srcObject = mediaStream;
+                    
+                    // Hide permission screen
+                    document.getElementById('camera-overlay').style.display = 'none';
+                    
+                    // Start exam session
+                    startExam();
+                })
+                .catch(err => {
+                    console.error('Camera access failed:', err);
+                    errorEl.style.display = 'block';
+                });
+        }
+
+        function startExam() {
+            activeExam = true;
+            setupQuestions();
+            renderQuestion();
+            startTimer();
+            setupTabSecurity();
+        }
+
+        // Timer engine
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemainingSeconds--;
+                updateTimerDisplay();
+                
+                if (timeRemainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmit("Time Limit Reached");
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const textEl = document.getElementById('timer-text');
+            const timerBox = document.getElementById('countdown-timer');
+            
+            const mins = Math.floor(timeRemainingSeconds / 60);
+            const secs = timeRemainingSeconds % 60;
+            const displayStr = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            textEl.textContent = displayStr;
+
+            if (timeRemainingSeconds < 60) {
+                timerBox.classList.add('timer-warning');
+            }
+        }
+
+        // Question Renderer
+        function renderQuestion() {
+            const q = selectedQuestions[currentQIdx];
+            if (!q) return;
+
+            // Header progress updates
+            document.getElementById('current-q-num').textContent = currentQIdx + 1;
+            const answeredCount = Object.keys(userAnswers).length;
+            document.getElementById('answered-badge').textContent = `${answeredCount} Answered`;
+
+            // Progress bar
+            const pct = (currentQIdx / selectedQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+            // Render details
+            const area = document.getElementById('quiz-question-area');
+            const savedAns = userAnswers[currentQIdx];
+
+            area.innerHTML = `
+                <div class="q-number">Question ${currentQIdx + 1}</div>
+                <div class="q-text">${q.q}</div>
+                <div id="options-block">
+                    ${q.opts.map((opt, idx) => `
+                        <div class="option-card ${savedAns === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
+                            <div class="option-letter">${String.fromCharCode(65 + idx)}</div>
+                            <div>${opt}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // Button label swap
+            const btn = document.getElementById('next-btn');
+            if (currentQIdx === selectedQuestions.length - 1) {
+                btn.innerHTML = `<i class="fa-solid fa-flag-checkered"></i> Submit Exam`;
+            } else {
+                btn.innerHTML = `Next Question &nbsp;<i class="fa-solid fa-arrow-right"></i>`;
+            }
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentQIdx] = optIdx;
+            
+            // Re-render immediately to update selected highlights
+            const opts = document.querySelectorAll('#options-block .option-card');
+            opts.forEach((opt, idx) => {
+                if (idx === optIdx) opt.classList.add('selected');
+                else opt.classList.remove('selected');
+            });
+
+            // Update answered badge count
+            const answeredCount = Object.keys(userAnswers).length;
+            document.getElementById('answered-badge').textContent = `${answeredCount} Answered`;
+        }
+
+        function nextQuestion() {
+            // Validate that they selected an answer before moving forward
+            if (userAnswers[currentQIdx] === undefined) {
+                alert("Please select an option before proceeding.");
+                return;
+            }
+
+            if (currentQIdx < selectedQuestions.length - 1) {
+                currentQIdx++;
+                renderQuestion();
+            } else {
+                // Final submission
+                finishExamSubmit();
+            }
+        }
+
+        // Tab switch auto-submit engine
+        function setupTabSecurity() {
+            // Listen to visibilitychange event
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden' && activeExam && !examSubmitted) {
+                    autoSubmit("Tab Switch Detected");
+                }
+            });
+
+            // Listen to window focus loss
+            window.addEventListener('blur', () => {
+                if (activeExam && !examSubmitted) {
+                    autoSubmit("Window Blur Detected");
+                }
+            });
+        }
+
+        function calculateScore() {
+            let correctCount = 0;
+            selectedQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.ans) {
+                    correctCount++;
+                }
+            });
+            return Math.round((correctCount / selectedQuestions.length) * 100);
+        }
+
+        // Submission triggers
+        function autoSubmit(reason) {
+            if (examSubmitted) return;
+            examSubmitted = true;
+            activeExam = false;
+            clearInterval(timerInterval);
+            stopCamera();
+
+            const score = calculateScore();
+
+            // Notify backend API
+            fetch('/api/student/submit_quiz', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    quiz_id: quizId,
+                    score_pct: score
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                // Show strict violation screen
+                document.getElementById('auto-submit-dialog').style.display = 'flex';
+            })
+            .catch(err => {
+                console.error("Failed to submit quiz:", err);
+                document.getElementById('auto-submit-dialog').style.display = 'flex';
+            });
+        }
+
+        function finishExamSubmit() {
+            if (examSubmitted) return;
+            examSubmitted = true;
+            activeExam = false;
+            clearInterval(timerInterval);
+            stopCamera();
+
+            const score = calculateScore();
+
+            fetch('/api/student/submit_quiz', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    quiz_id: quizId,
+                    score_pct: score
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('result-pct').textContent = `${score}%`;
+                document.getElementById('finish-dialog').style.display = 'flex';
+            })
+            .catch(err => {
+                console.error("Failed to submit quiz:", err);
+                alert("Submission failed. Retrying...");
+                examSubmitted = false;
+                activeExam = true;
+            });
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        }
+
+        function exitExam() {
+            // Close window or go back to dashboard
+            window.close();
+            // Fallback if window.close is blocked by browser security
+            window.location.href = "{{ url_for('student_dashboard', roll_number=student.roll_number) }}?tab=course";
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,558 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proctored Assignment Submission | {{ assignment.title }}</title>
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            overflow-y: auto;
+        }
+
+        .proctor-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        @media (max-width: 900px) {
+            .proctor-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glass Cards */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .proctor-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Camera Box */
+        .webcam-container {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .webcam-feed {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1); /* mirror feed */
+        }
+
+        .webcam-overlay-pill {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(16, 185, 129, 0.85);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            backdrop-filter: blur(4px);
+        }
+
+        .webcam-status-text {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.6);
+            color: rgba(255,255,255,0.9);
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        /* Upload Area */
+        .upload-dropzone {
+            border: 2px dashed rgba(92, 124, 250, 0.4);
+            background: rgba(92, 124, 250, 0.02);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+
+        .upload-dropzone:hover {
+            border-color: var(--brand-primary);
+            background: rgba(92, 124, 250, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 42px;
+            color: var(--brand-primary);
+            margin-bottom: 12px;
+        }
+
+        .file-preview-box {
+            margin-top: 16px;
+            background: white;
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 12px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Camera Modal Overlay */
+        .camera-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .camera-overlay-card {
+            background: white;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .camera-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(92, 124, 250, 0.1);
+            color: var(--brand-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(92,124,250,0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(92,124,250,0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(92,124,250,0); }
+        }
+
+        /* Dialog overlays */
+        .fullscreen-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            z-index: 11000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .dialog-card {
+            background: white;
+            border-radius: 20px;
+            max-width: 460px;
+            width: 100%;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .dialog-icon {
+            font-size: 48px;
+            color: var(--danger);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body class="student-srms-shell">
+
+    <!-- Premium Animated Background Blobs -->
+    <div class="bg-blob-container">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+    </div>
+
+    <!-- Camera Permission Screen -->
+    <div id="camera-overlay" class="camera-overlay">
+        <div class="camera-overlay-card">
+            <div class="camera-icon">
+                <i class="fa-solid fa-video"></i>
+            </div>
+            <h2 style="font-family:var(--font-heading); margin-bottom:12px;">Webcam Proctoring Verification</h2>
+            <p style="color:var(--text-muted); font-size:14px; margin-bottom:30px; line-height:1.6;">
+                This assignment is submitted under proctored tracking guidelines. Grant camera access to continue attempting your assignment.
+            </p>
+            <button onclick="requestCameraAccess()" class="btn-primary" style="margin:0 auto;">
+                <i class="fa-solid fa-camera"></i> Grant Access &amp; Continue
+            </button>
+            <p id="camera-error" style="color:var(--danger); font-size:13px; font-weight:600; margin-top:16px; display:none;">
+                <i class="fa-solid fa-circle-exclamation"></i> Camera permission was denied. Please allow it in settings.
+            </p>
+        </div>
+    </div>
+
+    <!-- Auto Submit Modal (Tab Switch Alert) -->
+    <div id="auto-submit-dialog" class="fullscreen-dialog" style="display:none;">
+        <div class="dialog-card">
+            <div class="dialog-icon">
+                <i class="fa-solid fa-circle-exclamation fa-beat"></i>
+            </div>
+            <h2 style="margin-bottom:12px;">Submission Locked &amp; Flagged</h2>
+            <p style="color:var(--text-muted); font-size:14.5px; margin-bottom:24px; line-height:1.6;">
+                A tab switch or window focus loss was detected. Under proctoring guidelines, your assignment session has been locked and auto-submitted.
+            </p>
+            <button onclick="exitExam()" class="btn-primary" style="margin: 0 auto; background: var(--danger);">
+                <i class="fa-solid fa-right-from-bracket"></i> Return to Dashboard
+            </button>
+        </div>
+    </div>
+
+    <!-- Finished Screen -->
+    <div id="finish-dialog" class="fullscreen-dialog" style="display:none;">
+        <div class="dialog-card">
+            <div class="dialog-icon" style="color:var(--success);">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2 style="margin-bottom:12px;">Assignment Submitted</h2>
+            <p style="color:var(--text-muted); font-size:14.5px; margin-bottom:24px; line-height:1.6;">
+                Your answer has been securely recorded and marked as submitted in your student records.
+            </p>
+            <button onclick="exitExam()" class="btn-primary" style="margin: 0 auto;">
+                <i class="fa-solid fa-house"></i> Done
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Layout -->
+    <div class="proctor-layout">
+        
+        <!-- Left: Upload Work Area -->
+        <main class="glass-panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+                <!-- Assignment Header -->
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid rgba(0,0,0,0.06); padding-bottom:16px; margin-bottom:20px;">
+                    <div>
+                        <span style="font-size:11px; font-weight:700; background:rgba(245,158,11,0.1); color:var(--warning); padding:4px 8px; border-radius:6px; text-transform:uppercase;">
+                            {{ assignment.course_code }} · {{ assignment.target_subject }}
+                        </span>
+                        <h1 style="font-size:22px; color:var(--text-main); margin-top:6px;">{{ assignment.title }}</h1>
+                    </div>
+                </div>
+
+                <!-- Assignment Metadata / Details -->
+                <div style="background:rgba(0,0,0,0.02); padding:16px 20px; border-radius:12px; margin-bottom:24px; font-size:14px; color:var(--text-muted);">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                        <span><i class="fa-solid fa-star"></i> Total Marks Value:</span>
+                        <strong style="color:var(--text-main);">{{ assignment.totalMarks }} Marks</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                        <span><i class="fa-regular fa-calendar"></i> Submission Deadline:</span>
+                        <strong style="color:var(--text-main);" id="asg-deadline-text">--</strong>
+                    </div>
+                    <div style="border-top:1px solid rgba(0,0,0,0.06); padding-top:10px; margin-top:10px; line-height:1.5;">
+                        <strong>Instructions:</strong> Read the questions below and type your solution in the workspace. Ensure you maintain focus on this window at all times.
+                    </div>
+                </div>
+
+                <!-- Assignment Questions Area -->
+                <div style="background: rgba(92, 124, 250, 0.03); border: 1px solid rgba(92, 124, 250, 0.15); padding: 20px; border-radius: 14px; margin-bottom: 24px;">
+                    <h3 style="font-size: 14.5px; font-weight: 700; color: var(--brand-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-circle-question"></i> Assignment Questions
+                    </h3>
+                    <div id="assignment-questions" style="font-size: 14px; color: var(--text-main); line-height: 1.6; white-space: pre-wrap; font-family: inherit;">
+                        <!-- Dynamically populated or backend description -->
+                    </div>
+                </div>
+
+                <!-- Answer Textarea -->
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;">
+                    <label for="asg-answer-input" style="font-size: 13px; font-weight: 700; color: var(--text-muted); display: flex; justify-content: space-between;">
+                        <span>Your Answer Response:</span>
+                        <span id="char-count" style="font-weight: 500;">0 characters</span>
+                    </label>
+                    <textarea id="asg-answer-input" placeholder="Type your answers here..." oninput="onAnswerInputChanged(this)" style="width: 100%; height: 260px; padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border); background: white; font-family: inherit; font-size: 14px; line-height: 1.6; color: var(--text-main); resize: vertical; outline: none; transition: border-color 0.2s; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);"></textarea>
+                </div>
+            </div>
+
+            <!-- Submission Footer -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:40px; border-top:1px solid rgba(0,0,0,0.06); padding-top:20px;">
+                <span style="font-size:12px; color:var(--text-muted); font-weight:500;">
+                    <i class="fa-solid fa-circle-info"></i> Auto-submits on tab-switch!
+                </span>
+                <button id="submit-btn" class="btn-primary" onclick="submitAssignmentForm()" disabled style="opacity:0.6; cursor:not-allowed;">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Assignment
+                </button>
+            </div>
+        </main>
+
+        <!-- Right: Proctor Sidebar -->
+        <aside class="proctor-sidebar">
+            
+            <!-- Video Monitoring Box -->
+            <div class="glass-panel" style="padding: 20px;">
+                <h3 style="font-size:14px; text-transform:uppercase; font-weight:700; color:var(--text-muted); margin-bottom:12px; letter-spacing:0.5px;">
+                    Proctored Session
+                </h3>
+                <div class="webcam-container">
+                    <div id="monitoring-badge" class="webcam-overlay-pill">
+                        <i class="fa-solid fa-circle-dot" style="animation: flash 1s infinite alternate;"></i> Live feed
+                    </div>
+                    <video id="webcam" class="webcam-feed" autoplay playsinline muted></video>
+                    <div class="webcam-status-text">
+                        <i class="fa-solid fa-shield-halved"></i> AI monitoring active
+                    </div>
+                </div>
+                <div style="margin-top:14px; font-size:13px; font-weight:500; color:var(--text-main); display:flex; align-items:center; gap:8px;">
+                    <div style="width:8px; height:8px; border-radius:50%; background:var(--success);"></div>
+                    Candidate: {{ student.name }} ({{ student.roll_number }})
+                </div>
+            </div>
+
+            <!-- Proctored Notes -->
+            <div class="glass-panel" style="padding:20px;">
+                <h3 style="font-size:14px; text-transform:uppercase; font-weight:700; color:var(--text-muted); margin-bottom:8px; letter-spacing:0.5px;">
+                    Proctoring Notice
+                </h3>
+                <p style="font-size:12px; color:var(--text-muted); line-height:1.5; margin-bottom:10px;">
+                    Do not close or switch browser tabs. Switching tabs will trigger auto-submission of whatever file is uploaded, or mark the assignment as auto-submitted (empty submission) if no file is present.
+                </p>
+                <div style="background:rgba(239, 68, 68, 0.05); border:1px solid rgba(239, 68, 68, 0.15); padding:10px; border-radius:8px; color:var(--danger); font-size:11px; font-weight:600; display:flex; gap:8px; align-items:flex-start;">
+                    <i class="fa-solid fa-triangle-exclamation" style="margin-top:2px;"></i>
+                    <span>Tab focus tracking is currently active for this window.</span>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Script block -->
+    <script>
+        const asgId = '{{ assignment.id }}';
+        const deadlineStrRaw = '{{ assignment.deadline }}';
+
+        // Initialize display deadline
+        if (deadlineStrRaw) {
+            const formatted = new Date(deadlineStrRaw).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+            document.getElementById('asg-deadline-text').textContent = formatted;
+        }
+
+        // Initialize state
+        let stream = null;
+        let activeExam = false;
+        let examSubmitted = false;
+
+        const ASSIGNMENT_QUESTIONS = {
+            "a1": `Question 1: Explain the difference between Big-O (O), Big-Omega (Ω), and Big-Theta (Θ) notations with examples.
+
+Question 2: What is the time complexity of the following code snippet? Explain why.
+\`\`\`python
+def foo(n):
+    i = 1
+    while i < n:
+        print(i)
+        i = i * 2
+\`\`\``,
+            "a2": `Question 1: Derive the formula for Jacobi iteration of a linear system Ax = b. What is the necessary condition for convergence?
+
+Question 2: Explain dynamic and static error propagation in numerical computation.`
+        };
+
+        // Populate questions
+        document.addEventListener('DOMContentLoaded', () => {
+            const desc = {{ assignment.description | default('') | tojson }};
+            const questionsContainer = document.getElementById('assignment-questions');
+            if (desc.trim().length > 0) {
+                questionsContainer.textContent = desc;
+            } else {
+                const defaultQs = ASSIGNMENT_QUESTIONS[asgId] || 
+                    `Question 1: Write a detailed summary of the core concepts taught in this unit.\n\nQuestion 2: List three practical/real-world applications of these concepts and describe how they function in production environment.`;
+                questionsContainer.textContent = defaultQs;
+            }
+        });
+
+        function onAnswerInputChanged(textarea) {
+            const val = textarea.value;
+            document.getElementById('char-count').textContent = `${val.length} characters`;
+
+            const btn = document.getElementById('submit-btn');
+            if (val.trim().length >= 10) {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btn.style.cursor = 'pointer';
+            } else {
+                btn.disabled = true;
+                btn.style.opacity = '0.6';
+                btn.style.cursor = 'not-allowed';
+            }
+        }
+
+        // Camera helper
+        function requestCameraAccess() {
+            const errorEl = document.getElementById('camera-error');
+            errorEl.style.display = 'none';
+
+            navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 } })
+                .then(mediaStream => {
+                    stream = mediaStream;
+                    const videoEl = document.getElementById('webcam');
+                    videoEl.srcObject = mediaStream;
+                    
+                    // Hide permission screen
+                    document.getElementById('camera-overlay').style.display = 'none';
+                    
+                    // Start proctoring state
+                    startProctoring();
+                })
+                .catch(err => {
+                    console.error('Camera access failed:', err);
+                    errorEl.style.display = 'block';
+                });
+        }
+
+        function startProctoring() {
+            activeExam = true;
+            setupTabSecurity();
+        }
+
+        // Tab switch auto-submit engine
+        function setupTabSecurity() {
+            // Listen to visibilitychange event
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden' && activeExam && !examSubmitted) {
+                    autoSubmit("Tab Switch Detected");
+                }
+            });
+
+            // Listen to window focus loss
+            window.addEventListener('blur', () => {
+                if (activeExam && !examSubmitted) {
+                    autoSubmit("Window Blur Detected");
+                }
+            });
+        }
+
+        // Submissions triggers
+        function autoSubmit(reason) {
+            if (examSubmitted) return;
+            examSubmitted = true;
+            activeExam = false;
+            stopCamera();
+
+            const answerVal = document.getElementById('asg-answer-input').value;
+
+            // Notify backend API
+            fetch('/api/student/submit_assignment', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    asg_id: asgId,
+                    answer_text: answerVal,
+                    auto_submitted: true
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                // Show strict violation screen
+                document.getElementById('auto-submit-dialog').style.display = 'flex';
+            })
+            .catch(err => {
+                console.error("Failed to submit assignment:", err);
+                document.getElementById('auto-submit-dialog').style.display = 'flex';
+            });
+        }
+
+        function submitAssignmentForm() {
+            const answerVal = document.getElementById('asg-answer-input').value;
+            if (examSubmitted || answerVal.trim().length < 10) return;
+            
+            const btn = document.getElementById('submit-btn');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+            btn.disabled = true;
+
+            examSubmitted = true;
+            activeExam = false;
+            stopCamera();
+
+            fetch('/api/student/submit_assignment', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    asg_id: asgId,
+                    answer_text: answerVal,
+                    auto_submitted: false
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('finish-dialog').style.display = 'flex';
+            })
+            .catch(err => {
+                console.error("Failed to submit assignment:", err);
+                alert("Submission failed. Retrying...");
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Assignment';
+                btn.disabled = false;
+                examSubmitted = false;
+                activeExam = true;
+            });
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        }
+
+        function exitExam() {
+            // Close window or go back to dashboard
+            window.close();
+            // Fallback if window.close is blocked by browser security
+            window.location.href = "{{ url_for('student_dashboard', roll_number=student.roll_number) }}?tab=course";
+        }
+    </script>
+</body>
+</html>
+
