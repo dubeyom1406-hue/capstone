@@ -1,4 +1,4 @@
-/* 
+﻿/* 
 ================================================================
    ACADEMIX - ADMINISTRATOR DASHBOARD SCRIPT
    Interactive dashboard, dynamic Grade chart, and Student CRUD
@@ -18,6 +18,7 @@ window.activeStudentDirectoryView = 'grid';
 document.addEventListener('DOMContentLoaded', () => {
     // Initial data fetch
     fetchStudents();
+    fetchExams();
 
     // Sidebar Interactive Collapsible Logic
     const sidebar = document.querySelector('.sidebar');
@@ -54,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Switch between Sidebar Tabs
 function switchTab(tab) {
-    const tabs = ['overview', 'courses', 'schedule', 'students', 'messages', 'settings'];
+    const tabs = ['overview', 'courses', 'schedule', 'students', 'exams', 'messages', 'settings'];
     
     // Deactivate all sidebar items and panels
     tabs.forEach(t => {
@@ -86,6 +87,8 @@ function switchTab(tab) {
         updateDashboardData(); // Refresh analytics dynamically
     } else if (tab === 'students') {
         fetchStudents(); // Refresh student records
+    } else if (tab === 'exams') {
+        fetchExams();
     } else if (tab === 'courses') {
         closeCourseWorkspace(); // Reset view to grid first
         renderCoursesGrid(); // Render courses grid
@@ -192,7 +195,7 @@ function updateDashboardData() {
         absenteesHTML = `
             <div style="font-size: 13px; font-weight: 600; color: #475569; display: flex; align-items: center; gap: 8px; margin-top: 8px;">
                 <span style="width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block;"></span>
-                <span>Diya Patel (STU104) · Class 12-B (Absent)</span>
+                <span>Diya Patel (STU104) Â· Class 12-B (Absent)</span>
             </div>
         `;
     } else if (activeClassFilter === 'Class 10-A') {
@@ -200,7 +203,7 @@ function updateDashboardData() {
         absenteesHTML = `
             <div style="font-size: 13px; font-weight: 600; color: #10b981; display: flex; align-items: center; gap: 8px; margin-top: 8px;">
                 <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
-                <span>All students present today! 🎉</span>
+                <span>All students present today! ðŸŽ‰</span>
             </div>
         `;
     } else if (activeClassFilter === 'Class 12-B') {
@@ -208,7 +211,7 @@ function updateDashboardData() {
         absenteesHTML = `
             <div style="font-size: 13px; font-weight: 600; color: #ef4444; display: flex; align-items: center; gap: 8px; margin-top: 8px;">
                 <span style="width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block;"></span>
-                <span>Diya Patel (STU104) · Medical leave</span>
+                <span>Diya Patel (STU104) Â· Medical leave</span>
             </div>
         `;
     }
@@ -488,7 +491,7 @@ async function submitAddStudent(event) {
         const data = await response.json();
 
         if (response.ok && data.success) {
-            showToast(`✅ Student "${name}" added! Login: ${roll_number} / ${password}`, 'success');
+            showToast(`âœ… Student "${name}" added! Login: ${roll_number} / ${password}`, 'success');
             closeAddStudentModal();
             fetchStudents(); // Refresh table
         } else {
@@ -715,7 +718,7 @@ function openCourseWorkspace(courseId) {
     const bannerEl = document.getElementById('workspace-active-banner');
     
     if (titleEl) titleEl.textContent = `${course.code}: ${course.title}`;
-    if (metaEl) metaEl.textContent = `${course.sem} · Computer Science & Data Analytics`;
+    if (metaEl) metaEl.textContent = `${course.sem} Â· Computer Science & Data Analytics`;
     if (bannerEl) {
         bannerEl.className = `workspace-banner ${course.pattern}`;
     }
@@ -755,7 +758,7 @@ function renderWorkspaceLists() {
                 item.innerHTML = `
                     <div class="simulated-details">
                         <span class="simulated-title" style="font-weight: 700; color: #1e293b;"><i class="fa-solid fa-circle-question" style="color: #6366f1; margin-right: 6px;"></i> ${quiz.title}</span>
-                        <span class="simulated-desc" style="font-size: 12px; color: #64748b; font-weight: 600;">${quiz.questions} MCQs · ${quiz.timeLimit} Mins Limit</span>
+                        <span class="simulated-desc" style="font-size: 12px; color: #64748b; font-weight: 600;">${quiz.questions} MCQs Â· ${quiz.timeLimit} Mins Limit</span>
                     </div>
                     <span class="badge info" style="background: rgba(99, 102, 241, 0.1); color: #6366f1; padding: 6px 12px; font-weight: 700;">Active</span>
                 `;
@@ -782,7 +785,7 @@ function renderWorkspaceLists() {
                 item.innerHTML = `
                     <div class="simulated-details">
                         <span class="simulated-title" style="font-weight: 700; color: #1e293b;"><i class="fa-solid fa-file-signature" style="color: #8b5cf6; margin-right: 6px;"></i> ${asg.title}</span>
-                        <span class="simulated-desc" style="font-size: 12px; color: #64748b; font-weight: 600;">Deadline: ${asg.deadline} · Total: ${asg.totalMarks} Marks</span>
+                        <span class="simulated-desc" style="font-size: 12px; color: #64748b; font-weight: 600;">Deadline: ${asg.deadline} Â· Total: ${asg.totalMarks} Marks</span>
                     </div>
                     <span class="badge info" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6; padding: 6px 12px; font-weight: 700;">Published</span>
                 `;
@@ -923,7 +926,7 @@ async function submitCreateQuiz(event) {
         });
     } catch(e) { /* non-blocking */ }
 
-    showToast(`Quiz "${title}" published to ${course.code} — Students can see it now! 🎯`, 'success');
+    showToast(`Quiz "${title}" published to ${course.code} â€” Students can see it now! ðŸŽ¯`, 'success');
     closeCreateQuizModal();
     renderWorkspaceLists();
 }
@@ -1048,7 +1051,7 @@ async function submitCreateAssignment(event) {
         });
     } catch(e) { /* non-blocking */ }
 
-    showToast(`Assignment "${title}" published — Students can see it now! 📚`, 'success');
+    showToast(`Assignment "${title}" published â€” Students can see it now! ðŸ“š`, 'success');
     closeCreateAssignmentModal();
     renderWorkspaceLists();
 }
@@ -1244,7 +1247,7 @@ function renderScheduleGrid(selectedDay) {
         grid.innerHTML = `
             <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: rgba(255, 255, 255, 0.4); border: 1.5px dashed rgba(99, 102, 241, 0.2); border-radius: 20px; color: #64748b;">
                 <i class="fa-solid fa-calendar-xmark" style="font-size: 36px; color: #cbd5e1; margin-bottom: 12px; display: block;"></i>
-                <h3 style="font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 700; color: #475569; margin: 0 0 5px 0;">No lectures scheduled 😢</h3>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 700; color: #475569; margin: 0 0 5px 0;">No lectures scheduled ðŸ˜¢</h3>
                 <p style="font-size: 13px; color: #94a3b8; font-weight: 600; margin: 0;">Enjoy your free day or schedule an extra class above!</p>
             </div>
         `;
@@ -1336,7 +1339,7 @@ function renderScheduleGrid(selectedDay) {
         card.innerHTML = `
             <div class="schedule-card-header">
                 <span class="schedule-card-time">
-                    <i class="fa-solid fa-clock"></i> ${formatTime(item.startTime)} – ${formatTime(item.endTime)}
+                    <i class="fa-solid fa-clock"></i> ${formatTime(item.startTime)} â€“ ${formatTime(item.endTime)}
                 </span>
                 <button class="schedule-card-delete" onclick="deleteScheduledClass('${item.id}')" title="Cancel Lecture">
                     <i class="fa-solid fa-trash-can"></i>
@@ -1614,7 +1617,7 @@ function renderStudentsGrid(students) {
                     <h4 class="student-card-name" title="${student.name}">${student.name}</h4>
                     <div class="student-card-meta">
                         <span>Roll: <strong>${student.roll_number}</strong></span>
-                        <span>·</span>
+                        <span>Â·</span>
                         <span class="badge info" style="background: rgba(99, 102, 241, 0.08); color: #6366f1; font-weight: 700; padding: 2px 6px; border-radius: 6px;">${student.class_name}</span>
                     </div>
                 </div>
@@ -1775,7 +1778,7 @@ function renderMonthlyCalendar() {
         } else {
             // USER REQUEST: "aur jis date p nhi h uss date p sad ka emoji aaye"
             // If no classes are scheduled for this day, render a sad face emoji
-            dotsHTML = `<span class="sad-emoji-calendar" style="font-size: 13px; line-height: 1; filter: grayscale(0.2); animation: fadeInTab 0.3s ease;" title="No lectures scheduled today">😢</span>`;
+            dotsHTML = `<span class="sad-emoji-calendar" style="font-size: 13px; line-height: 1; filter: grayscale(0.2); animation: fadeInTab 0.3s ease;" title="No lectures scheduled today">ðŸ˜¢</span>`;
         }
         
         cell.innerHTML = `
@@ -2163,7 +2166,7 @@ function openCreateMessageModal() {
             cachedStudents.forEach(s => {
                 const opt = document.createElement('option');
                 opt.value = s.roll_number;
-                opt.textContent = `🎓 ${s.name} (${s.class_name}) [${s.roll_number}]`;
+                opt.textContent = `ðŸŽ“ ${s.name} (${s.class_name}) [${s.roll_number}]`;
                 select.appendChild(opt);
             });
         }
@@ -2286,7 +2289,7 @@ async function submitCreateAnnouncement(event) {
     window.activeAnnouncementId = newAnn.id;
     
     switchMessageTab('broadcast');
-    showToast('📣 Announcement broadcasted — Students will see this immediately!', 'success');
+    showToast('ðŸ“£ Announcement broadcasted â€” Students will see this immediately!', 'success');
 }
 
 // Mobile sidebar toggle
@@ -2296,3 +2299,136 @@ function toggleMobileSidebar() {
     if (sidebar) sidebar.classList.toggle('mobile-active');
     if (overlay) overlay.classList.toggle('active');
 }
+
+// ==========================================
+// EXAMS MODULE
+// ==========================================
+
+async function fetchExams() {
+    try {
+        const response = await fetch('/api/admin/exams');
+        const data = await response.json();
+        if (data.success) {
+            renderExams(data.exams);
+        }
+    } catch (err) {
+        console.error('Error fetching exams:', err);
+    }
+}
+
+function renderExams(exams) {
+    const tbody = document.getElementById('exams-table-body');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    
+    if (!exams || exams.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 20px;">No exams found.</td></tr>`;
+        return;
+    }
+    
+    exams.forEach(ex => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><strong>${ex.title}</strong></td>
+            <td>${ex.target_subject || 'General'}</td>
+            <td><span class="badge" style="background:#e0f2fe; color:#0369a1;">${ex.target_class}</span></td>
+            <td>${ex.duration_minutes} min</td>
+            <td>
+                <label class="switch" style="position:relative; display:inline-block; width:44px; height:24px;">
+                    <input type="checkbox" ${ex.is_live ? 'checked' : ''} onchange="toggleExamLive('${ex.id}', this.checked)" style="opacity:0; width:0; height:0;">
+                    <span class="slider round" style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:#ccc; transition:.4s; border-radius:34px;">
+                        <span style="position:absolute; content:''; height:18px; width:18px; left:3px; bottom:3px; background-color:white; transition:.4s; border-radius:50%; ${ex.is_live ? 'transform:translateX(20px);' : ''}"></span>
+                    </span>
+                </label>
+                <span style="margin-left: 8px; font-weight: 600; font-size: 12px; color: ${ex.is_live ? '#10b981' : '#64748b'};">${ex.is_live ? 'LIVE' : 'LOCKED'}</span>
+            </td>
+        `;
+        tbody.appendChild(tr);
+        
+        // Add basic CSS for the switch slider
+        const slider = tr.querySelector('.slider');
+        const input = tr.querySelector('input');
+        input.addEventListener('change', (e) => {
+            const span = slider.querySelector('span');
+            if (e.target.checked) {
+                slider.style.backgroundColor = '#10b981';
+                span.style.transform = 'translateX(20px)';
+                tr.querySelector('td:last-child > span').textContent = 'LIVE';
+                tr.querySelector('td:last-child > span').style.color = '#10b981';
+            } else {
+                slider.style.backgroundColor = '#ccc';
+                span.style.transform = 'translateX(0)';
+                tr.querySelector('td:last-child > span').textContent = 'LOCKED';
+                tr.querySelector('td:last-child > span').style.color = '#64748b';
+            }
+        });
+        
+        // initial color
+        if (ex.is_live) slider.style.backgroundColor = '#10b981';
+    });
+}
+
+async function toggleExamLive(examId, isLive) {
+    try {
+        const response = await fetch('/api/admin/exams/toggle_live', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ exam_id: examId, is_live: isLive })
+        });
+        const data = await response.json();
+        if (data.success) {
+            showToast(isLive ? 'Exam is now LIVE!' : 'Exam is LOCKED.', 'success');
+        } else {
+            showToast(data.message || 'Failed to toggle exam status.', 'error');
+            fetchExams(); // Revert toggle visually
+        }
+    } catch (err) {
+        console.error(err);
+        showToast('Network error while toggling exam.', 'error');
+        fetchExams();
+    }
+}
+
+function openCreateExamModal() {
+    document.getElementById('modal-create-exam').classList.add('active');
+}
+
+function closeCreateExamModal() {
+    document.getElementById('modal-create-exam').classList.remove('active');
+    document.getElementById('create-exam-form').reset();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const examForm = document.getElementById('create-exam-form');
+    if (examForm) {
+        examForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                title: document.getElementById('exam-title').value,
+                target_class: document.getElementById('exam-target-class').value,
+                target_subject: document.getElementById('exam-target-subject').value,
+                duration_minutes: document.getElementById('exam-duration').value,
+                is_live: document.getElementById('exam-is-live').checked
+            };
+            
+            try {
+                const response = await fetch('/api/admin/exams', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showToast('Exam created successfully!', 'success');
+                    closeCreateExamModal();
+                    fetchExams();
+                } else {
+                    showToast(data.message || 'Failed to create exam.', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Network error.', 'error');
+            }
+        });
+    }
+});

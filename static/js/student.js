@@ -1,11 +1,11 @@
 /* 
 ================================================================
    STUDENT RESULT MANAGEMENT SYSTEM - STUDENT SCRIPTS
-   Tab switching · Charts · Mosaic · Modals · Quotes
+   Tab switching Â· Charts Â· Mosaic Â· Modals Â· Quotes
 ================================================================ 
 */
 
-// ── DOM Ready ─────────────────────────────────────────────────
+// â”€â”€ DOM Ready â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const tabParam = urlParams.get('tab') || 'home';
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// ── Tab Switcher ──────────────────────────────────────────────
+// â”€â”€ Tab Switcher â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function switchTab(tab) {
     // hide all panels
     document.querySelectorAll('.dashboard-panel').forEach(p => p.classList.remove('active'));
@@ -51,7 +51,7 @@ function switchTab(tab) {
     syncStudentData(true);
 }
 
-// ── Real-Time Dynamic Sync Engine ──────────────────────────────
+// â”€â”€ Real-Time Dynamic Sync Engine â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 let isSyncing = false;
 async function syncStudentData(isSilent = false) {
     if (isSyncing) return;
@@ -71,6 +71,10 @@ async function syncStudentData(isSilent = false) {
             throw new Error('Connection failed or unauthorized');
         }
         const data = await response.json();
+        
+        if (typeof fetchStudentExams === 'function') {
+            fetchStudentExams();
+        }
         if (data.success && data.student) {
             const student = data.student;
 
@@ -209,11 +213,11 @@ async function syncStudentData(isSilent = false) {
                 }
             });
 
-            // ── ANNOUNCEMENTS BOARD ────────────────────────────────
+            // â”€â”€ ANNOUNCEMENTS BOARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             const anns = data.announcements || [];
             renderAnnouncementBoard(anns);
 
-            // ── QUIZZES & ASSIGNMENTS ──────────────────────────────
+            // â”€â”€ QUIZZES & ASSIGNMENTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             window.allQuizzes = data.quizzes || [];
             window.allAssignments = data.assignments || [];
             
@@ -270,13 +274,13 @@ async function syncStudentData(isSilent = false) {
     }
 }
 
-// ── Mosaic Header Generator ───────────────────────────────────
+// â”€â”€ Mosaic Header Generator â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function buildAllMosaics() {
     document.querySelectorAll('.mosaic-grid').forEach(grid => {
         const c1 = grid.dataset.c1 || '#6366f1';
         const c2 = grid.dataset.c2 || '#7c3aed';
         const palette = buildPalette(c1, c2, 7);
-        // create 40 cells (8 cols × 5 rows)
+        // create 40 cells (8 cols Ã— 5 rows)
         for (let i = 0; i < 40; i++) {
             const cell = document.createElement('div');
             cell.className = 'mosaic-cell';
@@ -320,7 +324,7 @@ function hexToRgba(hex, alpha) {
     return `rgba(${r},${g},${b},${alpha})`;
 }
 
-// ── Monthly Attendance Bar Chart ─────────────────────────────
+// â”€â”€ Monthly Attendance Bar Chart â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function renderAttendanceBarChart() {
     const ctx = document.getElementById('attendanceBarChart');
     if (!ctx) return;
@@ -377,7 +381,7 @@ function renderAttendanceBarChart() {
     });
 }
 
-// ── Radar Chart ───────────────────────────────────────
+// â”€â”€ Radar Chart â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function renderRadarChart() {
     const ctx = document.getElementById('studentRadarChart');
     if (!ctx) return;
@@ -433,16 +437,16 @@ function renderRadarChart() {
     });
 }
 
-// ── Quote Rotator ─────────────────────────────────────────────
+// â”€â”€ Quote Rotator â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const QUOTES = [
-    { text: '"Education is the most powerful weapon which you can use to change the world."', author: '— Nelson Mandela' },
-    { text: '"The beautiful thing about learning is that no one can take it away from you."', author: '— B.B. King' },
-    { text: '"Success is the sum of small efforts, repeated day in and day out."',           author: '— Robert Collier' },
-    { text: '"Believe you can and you\'re halfway there."',                                  author: '— Theodore Roosevelt' },
-    { text: '"Don\'t watch the clock; do what it does. Keep going."',                       author: '— Sam Levenson' },
-    { text: '"Push yourself, because no one else is going to do it for you."',              author: '— Anonymous' },
-    { text: '"Great things never come from comfort zones."',                                 author: '— Roy T. Bennett' },
-    { text: '"It always seems impossible until it is done."',                               author: '— Nelson Mandela' }
+    { text: '"Education is the most powerful weapon which you can use to change the world."', author: 'â€” Nelson Mandela' },
+    { text: '"The beautiful thing about learning is that no one can take it away from you."', author: 'â€” B.B. King' },
+    { text: '"Success is the sum of small efforts, repeated day in and day out."',           author: 'â€” Robert Collier' },
+    { text: '"Believe you can and you\'re halfway there."',                                  author: 'â€” Theodore Roosevelt' },
+    { text: '"Don\'t watch the clock; do what it does. Keep going."',                       author: 'â€” Sam Levenson' },
+    { text: '"Push yourself, because no one else is going to do it for you."',              author: 'â€” Anonymous' },
+    { text: '"Great things never come from comfort zones."',                                 author: 'â€” Roy T. Bennett' },
+    { text: '"It always seems impossible until it is done."',                               author: 'â€” Nelson Mandela' }
 ];
 let _qi = 0;
 function rotateQuote() {
@@ -459,7 +463,7 @@ function rotateQuote() {
     }, 220);
 }
 
-// ── Logout ────────────────────────────────────────────────────
+// â”€â”€ Logout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 async function handleStudentLogout() {
     try {
         const res  = await fetch('/api/student/logout', { method:'POST' });
@@ -468,15 +472,15 @@ async function handleStudentLogout() {
     } catch { window.location.href = '/student/auth'; }
 }
 
-// ── Profile Modal ─────────────────────────────────────────────
+// â”€â”€ Profile Modal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function openStudentProfileModal()  { document.getElementById('student-profile-modal').classList.add('active'); }
 function closeStudentProfileModal() { document.getElementById('student-profile-modal').classList.remove('active'); }
 
-// ── Class Detail Modal ─────────────────────────────────────────
+// â”€â”€ Class Detail Modal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const SCHEDULE_DETAILS = {
     math: {
         title: "Mathematics",
-        time: "8:00 AM – 9:15 AM",
+        time: "8:00 AM â€“ 9:15 AM",
         teacher: "Dr. Amit Patel",
         room: "Room 204",
         topic: "Linear Algebra & Vector Calculus: Matrix Determinants",
@@ -486,7 +490,7 @@ const SCHEDULE_DETAILS = {
     },
     english: {
         title: "English Literature",
-        time: "9:30 AM – 10:45 AM",
+        time: "9:30 AM â€“ 10:45 AM",
         teacher: "Mrs. Priya Sen",
         room: "Room 108",
         topic: "Shakespearean Drama: Act III, Scene I of Hamlet",
@@ -496,7 +500,7 @@ const SCHEDULE_DETAILS = {
     },
     science: {
         title: "Science / Physics",
-        time: "11:00 AM – 12:15 PM",
+        time: "11:00 AM â€“ 12:15 PM",
         teacher: "Prof. Neha Sharma",
         room: "Physics Lab 3",
         topic: "Quantum Mechanics & Semiconductor Devices",
@@ -506,7 +510,7 @@ const SCHEDULE_DETAILS = {
     },
     lunch: {
         title: "Lunch Break",
-        time: "12:30 PM – 1:45 PM",
+        time: "12:30 PM â€“ 1:45 PM",
         teacher: "School Canteen Team",
         room: "Main Cafeteria & Garden",
         topic: "Nutritious Lunch & Library Reading Hour",
@@ -516,7 +520,7 @@ const SCHEDULE_DETAILS = {
     },
     social: {
         title: "Social Science",
-        time: "2:00 PM – 3:15 PM",
+        time: "2:00 PM â€“ 3:15 PM",
         teacher: "Mr. Raj Malhotra",
         room: "Room 302",
         topic: "The Industrial Revolution & Modern Civilisations",
@@ -569,16 +573,16 @@ function closeClassDetailModal() {
 
 function simulatedJoin(event) {
     event.preventDefault();
-    alert("🔗 Simulated Action: Redirecting to Virtual Classroom Video Call...\nThis would open the live Google Meet or Zoom link for the scheduled class!");
+    alert("ðŸ”— Simulated Action: Redirecting to Virtual Classroom Video Call...\nThis would open the live Google Meet or Zoom link for the scheduled class!");
 }
 
-// ══════════════════════════════════════════════════
-//   RENDER FUNCTIONS — ANNOUNCEMENTS / QUIZZES / ASSIGNMENTS
-// ══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+//   RENDER FUNCTIONS â€” ANNOUNCEMENTS / QUIZZES / ASSIGNMENTS
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 window.currentSubjectFilter = null;
 
-// ── Open a dedicated Subject Workspace ──
+// â”€â”€ Open a dedicated Subject Workspace â”€â”€
 function openStudentCourseWorkspace(subject, color1, color2, code, icon, instructor, room) {
     window.currentSubjectFilter = subject;
 
@@ -625,7 +629,7 @@ function openStudentCourseWorkspace(subject, color1, color2, code, icon, instruc
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ── Close workspace and go back to grid ──
+// â”€â”€ Close workspace and go back to grid â”€â”€
 function closeStudentCourseWorkspace() {
     window.currentSubjectFilter = null;
 
@@ -638,7 +642,7 @@ function closeStudentCourseWorkspace() {
     }
 }
 
-// ── Render quizzes inside the workspace ──
+// â”€â”€ Render quizzes inside the workspace â”€â”€
 function renderWorkspaceQuizzes(quizzes) {
     const list = document.getElementById('ws-quizzes-list');
     const countEl = document.getElementById('ws-quiz-count');
@@ -662,13 +666,13 @@ function renderWorkspaceQuizzes(quizzes) {
                 <strong style="font-size:14px;color:var(--text-main);">${q.title}</strong>
                 ${alreadyDone ? '<span style="font-size:11px;font-weight:700;color:#10b981;"><i class="fa-solid fa-check-circle"></i> Done</span>' : `<span style="font-size:11px;font-weight:700;color:#f59e0b;">${qCount} Qs</span>`}
             </div>
-            <div style="font-size:12px;color:var(--text-muted);"><i class="fa-regular fa-clock"></i> ${q.timeLimit} min &nbsp;·&nbsp; ${q.description || 'Quiz by your teacher'}</div>
+            <div style="font-size:12px;color:var(--text-muted);"><i class="fa-regular fa-clock"></i> ${q.timeLimit} min &nbsp;Â·&nbsp; ${q.description || 'Quiz by your teacher'}</div>
             ${!alreadyDone ? `<button onclick="window.location.href='/student/quiz/${q.id}'" style="margin-top:8px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white;border:none;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;"><i class="fa-solid fa-play"></i> Take Quiz</button>` : ''}
         </div>`;
     }).join('');
 }
 
-// ── Render assignments inside the workspace ──
+// â”€â”€ Render assignments inside the workspace â”€â”€
 function renderWorkspaceAssignments(assignments) {
     const list = document.getElementById('ws-assignments-list');
     const countEl = document.getElementById('ws-assignment-count');
@@ -692,7 +696,7 @@ function renderWorkspaceAssignments(assignments) {
                 <strong style="font-size:14px;color:var(--text-main);">${a.title}</strong>
                 ${alreadyDone ? '<span style="font-size:11px;font-weight:700;color:#10b981;"><i class="fa-solid fa-check-circle"></i> Submitted</span>' : isOverdue ? '<span style="font-size:11px;font-weight:700;color:#ef4444;">Overdue</span>' : '<span style="font-size:11px;font-weight:700;color:#f59e0b;">Pending</span>'}
             </div>
-            <div style="font-size:12px;color:var(--text-muted);"><i class="fa-regular fa-calendar"></i> Due: ${deadlineStr} &nbsp;·&nbsp; <i class="fa-solid fa-star"></i> ${a.totalMarks} marks</div>
+            <div style="font-size:12px;color:var(--text-muted);"><i class="fa-regular fa-calendar"></i> Due: ${deadlineStr} &nbsp;Â·&nbsp; <i class="fa-solid fa-star"></i> ${a.totalMarks} marks</div>
             ${a.description ? `<div style="font-size:12px;color:var(--text-muted);margin-top:4px;">${a.description}</div>` : ''}
             ${!alreadyDone ? `<button onclick="window.location.href='/student/assignment/${a.id}'" style="margin-top:8px;background:linear-gradient(135deg,#f59e0b,#d97706);color:white;border:none;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;"><i class="fa-solid fa-upload"></i> Submit</button>` : ''}
         </div>`;
@@ -796,7 +800,7 @@ function renderQuizList(quizzes) {
         return `<div class="quiz-item">
             <div class="task-item-header">
                 <div class="task-item-title">${q.title}</div>
-                <span class="task-status-pill ${done ? 'pill-done' : 'pill-new'}">${done ? '✓ Done' : 'New'}</span>
+                <span class="task-status-pill ${done ? 'pill-done' : 'pill-new'}">${done ? 'âœ“ Done' : 'New'}</span>
             </div>
             <div class="task-item-meta">
                 <span class="task-meta-chip"><i class="fa-solid fa-circle-question"></i> ${q.questions} Qs</span>
@@ -831,7 +835,7 @@ function renderAssignmentList(assignments) {
         return `<div class="assignment-item">
             <div class="task-item-header">
                 <div class="task-item-title">${a.title}</div>
-                <span class="task-status-pill ${done ? 'pill-done' : isOverdue ? 'pill-pending' : 'pill-new'}">${done ? '✓ Submitted' : isOverdue ? 'Overdue' : 'Pending'}</span>
+                <span class="task-status-pill ${done ? 'pill-done' : isOverdue ? 'pill-pending' : 'pill-new'}">${done ? 'âœ“ Submitted' : isOverdue ? 'Overdue' : 'Pending'}</span>
             </div>
             <div class="task-item-meta">
                 <span class="task-meta-chip"><i class="fa-regular fa-calendar"></i> Due: ${deadlineStr}</span>
@@ -847,14 +851,14 @@ function renderAssignmentList(assignments) {
 }
 
 
-// ══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 //   QUIZ SIMULATOR ENGINE
-// ══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 const QUIZ_QUESTION_BANK = {
     'Computer Science': [
         { q: 'Which data structure uses LIFO ordering?',         opts: ['Queue','Stack','Heap','Graph'],    ans: 1 },
-        { q: 'What is the time complexity of binary search?',    opts: ['O(n)','O(log n)','O(n²)','O(1)'], ans: 1 },
+        { q: 'What is the time complexity of binary search?',    opts: ['O(n)','O(log n)','O(nÂ²)','O(1)'], ans: 1 },
         { q: 'Which keyword is used to define a class in Python?',opts: ['def','class','struct','object'],  ans: 1 },
         { q: 'What does OOP stand for?',                         opts: ['Object Oriented Programming','Open Oriented Protocol','Only One Program','Object Output Process'], ans: 0 },
         { q: 'Which is NOT a Python data type?',                 opts: ['list','tuple','char','dict'],       ans: 2 },
@@ -864,17 +868,17 @@ const QUIZ_QUESTION_BANK = {
     ],
     'Mathematics': [
         { q: 'What is the derivative of sin(x)?',                opts: ['cos(x)','-cos(x)','tan(x)','-sin(x)'], ans: 0 },
-        { q: 'The integral of 1/x is:',                          opts: ['x','ln|x|','1/x²','x²'],           ans: 1 },
-        { q: 'What is the rank of a 3×3 identity matrix?',       opts: ['0','1','2','3'],                   ans: 3 },
+        { q: 'The integral of 1/x is:',                          opts: ['x','ln|x|','1/xÂ²','xÂ²'],           ans: 1 },
+        { q: 'What is the rank of a 3Ã—3 identity matrix?',       opts: ['0','1','2','3'],                   ans: 3 },
         { q: 'The Jacobi method is used to solve:',              opts: ['Differential equations','Linear systems','Integrals','Polynomials'], ans: 1 },
         { q: 'Floating point errors arise due to:',              opts: ['RAM overflow','Finite precision','Power failure','Rounding up always'], ans: 1 },
-        { q: 'What is √(-1) called?',                            opts: ['Real number','Imaginary unit','Undefined','Zero'], ans: 1 },
-        { q: 'For A·x = b, Gaussian elimination provides:',      opts: ['Eigenvalues','Solutions for x','Inverse of A','Determinant'], ans: 1 },
+        { q: 'What is âˆš(-1) called?',                            opts: ['Real number','Imaginary unit','Undefined','Zero'], ans: 1 },
+        { q: 'For AÂ·x = b, Gaussian elimination provides:',      opts: ['Eigenvalues','Solutions for x','Inverse of A','Determinant'], ans: 1 },
         { q: 'Convergence in Jacobi method requires:',           opts: ['Any matrix','Diagonal dominance','Symmetric matrix','Positive values'], ans: 1 },
     ],
     'default': [
         { q: 'Which planet is closest to the Sun?',              opts: ['Venus','Earth','Mercury','Mars'],  ans: 2 },
-        { q: 'Water boils at ___ °C at standard pressure.',      opts: ['90','95','100','110'],              ans: 2 },
+        { q: 'Water boils at ___ Â°C at standard pressure.',      opts: ['90','95','100','110'],              ans: 2 },
         { q: 'The atomic number of Carbon is:',                  opts: ['4','6','8','12'],                   ans: 1 },
         { q: 'Who discovered Penicillin?',                       opts: ['Curie','Fleming','Darwin','Newton'],ans: 1 },
         { q: 'The powerhouse of the cell is:',                   opts: ['Nucleus','Ribosome','Mitochondria','Golgi'], ans: 2 },
@@ -901,7 +905,7 @@ function openQuizSimulator(quizId, title, numQ, timeLim, subject) {
     inner.innerHTML = `
         <div class="quiz-sim-header">
             <h3><i class="fa-solid fa-circle-question" style="margin-right:8px;"></i>${title}</h3>
-            <p>${quizQuestions.length} questions &nbsp;·&nbsp; ${timeLim} minutes</p>
+            <p>${quizQuestions.length} questions &nbsp;Â·&nbsp; ${timeLim} minutes</p>
             <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-prog" style="width:0%"></div></div>
         </div>
         <div id="quiz-q-area"></div>
@@ -985,7 +989,7 @@ function showQuizResult() {
             </div>
             <h3 style="font-family:var(--font-heading);font-size:22px;font-weight:700;color:var(--text-main);margin-bottom:6px;">${grade}</h3>
             <p style="font-size:14px;color:var(--text-muted);margin-bottom:6px;">You got <strong>${quizScore}/${quizQuestions.length}</strong> correct.</p>
-            ${pct >= 60 ? '<p style="font-size:13px;color:#10b981;font-weight:600;">🎉 Your performance score has been updated!</p>' : '<p style="font-size:13px;color:#f59e0b;font-weight:600;">💡 Review the chapter and try again.</p>'}
+            ${pct >= 60 ? '<p style="font-size:13px;color:#10b981;font-weight:600;">ðŸŽ‰ Your performance score has been updated!</p>' : '<p style="font-size:13px;color:#f59e0b;font-weight:600;">ðŸ’¡ Review the chapter and try again.</p>'}
         </div>`;
 
     const btn = document.getElementById('quiz-next-btn');
@@ -1017,9 +1021,9 @@ function shuffleArr(arr) {
 }
 
 
-// ══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 //   ASSIGNMENT SUBMISSION ENGINE
-// ══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 let pendingAsgId = null;
 
@@ -1028,7 +1032,7 @@ function openAssignmentModal(asgId, title, deadline, marks) {
     const titleEl = document.getElementById('asg-modal-title');
     const metaEl  = document.getElementById('asg-modal-meta');
     if (titleEl) titleEl.textContent = title;
-    if (metaEl)  metaEl.textContent  = `Deadline: ${deadline} · Total Marks: ${marks}`;
+    if (metaEl)  metaEl.textContent  = `Deadline: ${deadline} Â· Total Marks: ${marks}`;
 
     // Reset state
     const submitBody = document.getElementById('asg-submit-body');
@@ -1082,15 +1086,15 @@ function submitAssignment() {
         if (submitBody)  submitBody.style.display  = 'none';
         if (successBody) successBody.style.display = 'block';
         if (pendingAsgId) submittedAsgIds.add(pendingAsgId);
-        showToast('✅ Assignment submitted successfully!', 'success');
+        showToast('âœ… Assignment submitted successfully!', 'success');
         syncStudentData(true);
     }, 1400);
 }
 
 
-// ══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 //   TOAST NOTIFICATION SYSTEM (student portal)
-// ══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 function showToast(message, type = 'success') {
     const container = document.getElementById('toast-container');
@@ -1131,4 +1135,137 @@ function toggleMobileSidebar() {
     const overlay = document.querySelector('.sidebar-overlay');
     if (sidebar) sidebar.classList.toggle('mobile-active');
     if (overlay) overlay.classList.toggle('active');
+}
+
+// ==========================================
+// EXAMS MODULE (STUDENT)
+// ==========================================
+
+let activeExamId = null;
+let tabSwitchCount = 0;
+let mediaStream = null;
+
+async function fetchStudentExams() {
+    try {
+        const response = await fetch('/api/student/data');
+        const data = await response.json();
+        
+        const tbody = document.getElementById('student-exams-table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        
+        if (!data.success || !data.exams || data.exams.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 20px;">No exams scheduled.</td></tr>`;
+            return;
+        }
+        
+        data.exams.forEach(ex => {
+            // Only show if it matches target class (Assuming Student Class is hardcoded or matched here)
+            // For now, we'll show all or check if it's Live
+            const tr = document.createElement('tr');
+            
+            let actionBtn = `<button class="btn-primary" style="opacity: 0.5; cursor: not-allowed;" disabled>LOCKED</button>`;
+            
+            if (ex.is_live) {
+                actionBtn = `<button class="btn-primary" onclick="startExam('${ex.id}', '${ex.title}', ${ex.duration_minutes})" style="background: linear-gradient(135deg, #10b981, #34d399); border:none; color:white; padding: 6px 12px; border-radius:6px; font-weight:600; cursor:pointer;">Start Exam</button>`;
+            }
+
+            tr.innerHTML = `
+                <td><strong>${ex.title}</strong></td>
+                <td>${ex.target_subject || 'General'}</td>
+                <td>${ex.duration_minutes} min</td>
+                <td>${actionBtn}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+        
+    } catch (err) {
+        console.error('Error fetching student exams:', err);
+    }
+}
+
+async function startExam(examId, title, durationMinutes) {
+    // 1. Request Camera Access
+    try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        const videoElement = document.getElementById('proctoring-video');
+        if (videoElement) {
+            videoElement.srcObject = mediaStream;
+            videoElement.play();
+        }
+    } catch (err) {
+        showToast('Camera access is required to start the exam.', 'error');
+        return;
+    }
+
+    // 2. Setup State
+    activeExamId = examId;
+    tabSwitchCount = 0;
+    document.getElementById('exam-warning-count').innerText = tabSwitchCount;
+    
+    // 3. UI Changes
+    document.getElementById('panel-exams').style.display = 'none';
+    document.getElementById('active-exam-container').style.display = 'block';
+    document.getElementById('active-exam-title').innerText = title;
+    
+    // 4. Start Event Listeners for Proctoring
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    
+    // 5. Setup Timer
+    startExamTimer(durationMinutes);
+}
+
+function handleVisibilityChange() {
+    if (document.hidden && activeExamId) {
+        tabSwitchCount++;
+        document.getElementById('exam-warning-count').innerText = tabSwitchCount;
+        showToast(`Warning! Tab switch detected (${tabSwitchCount}/3)`, 'error');
+        
+        if (tabSwitchCount >= 3) {
+            submitExam(true);
+        }
+    }
+}
+
+let examTimerInterval;
+function startExamTimer(minutes) {
+    let secondsLeft = minutes * 60;
+    const timerEl = document.getElementById('active-exam-timer');
+    
+    clearInterval(examTimerInterval);
+    examTimerInterval = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+            clearInterval(examTimerInterval);
+            submitExam(false);
+            return;
+        }
+        const m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
+        const s = (secondsLeft % 60).toString().padStart(2, '0');
+        if (timerEl) timerEl.innerText = `${m}:${s}`;
+    }, 1000);
+}
+
+function submitExam(force = false) {
+    clearInterval(examTimerInterval);
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    
+    // Stop camera
+    if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+        mediaStream = null;
+    }
+    
+    if (force) {
+        showToast('Exam forcefully submitted due to violation.', 'error');
+    } else {
+        showToast('Exam submitted successfully!', 'success');
+    }
+    
+    // Reset UI
+    activeExamId = null;
+    document.getElementById('active-exam-container').style.display = 'none';
+    document.getElementById('panel-exams').style.display = 'block';
+    
+    fetchStudentExams();
 }

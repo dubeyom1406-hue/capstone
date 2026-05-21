@@ -1,6 +1,6 @@
 import time
 from flask import Blueprint, render_template, request, jsonify, redirect, url_for
-from .models import MOCK_STUDENTS, MOCK_ANNOUNCEMENTS, MOCK_QUIZZES, MOCK_ASSIGNMENTS, AVAILABLE_SUBJECTS
+from .models import MOCK_STUDENTS, MOCK_ANNOUNCEMENTS, MOCK_QUIZZES, MOCK_ASSIGNMENTS, MOCK_EXAMS, AVAILABLE_SUBJECTS
 from .auth import is_admin_logged_in, get_logged_in_student
 
 views = Blueprint('views', __name__)
@@ -94,13 +94,73 @@ def get_student_data():
         or a['target_subject'] in student_subjects
     ]
 
+    relevant_exams = [
+        e for e in MOCK_EXAMS
+        if e['target_class'] == student_class
+        or e['target_subject'] in student_subjects
+    ]
+
     return jsonify({
         "success": True,
         "student": student,
         "announcements": relevant_announcements,
         "quizzes": relevant_quizzes,
-        "assignments": relevant_assignments
+        "assignments": relevant_assignments,
+        "exams": relevant_exams
     })
+
+@views.route('/student/exam/<exam_id>')
+def student_exam_view(exam_id):
+    logged_in_roll = get_logged_in_student()
+    if not logged_in_roll or logged_in_roll not in MOCK_STUDENTS:
+        return redirect(url_for('auth.student_auth_view', error="unauthorized"))
+    
+    exam = next((e for e in MOCK_EXAMS if e['id'] == exam_id), None)
+    if not exam:
+        return "Exam not found", 404
+        
+    student = MOCK_STUDENTS[logged_in_roll]
+    
+    if exam_id in student.get('submitted_exams', {}):
+        return "You have already completed this exam.", 403
+        
+    if not exam.get('is_live', False):
+        return "This exam is currently locked and not live.", 403
+        
+    return render_template('student_exam.html', student=student, exam=exam)
+
+@views.route('/api/student/submit_exam', methods=['POST'])
+def submit_exam_api():
+    logged_in_roll = get_logged_in_student()
+    if not logged_in_roll or logged_in_roll not in MOCK_STUDENTS:
+        return jsonify({"success": False, "message": "Unauthorized."}), 401
+        
+    data = request.json or {}
+    exam_id = data.get('exam_id')
+    score_pct = data.get('score_pct', 0)
+    violations = data.get('violations', 0)
+    
+    if not exam_id:
+        return jsonify({"success": False, "message": "Exam ID is required."}), 400
+        
+    student = MOCK_STUDENTS[logged_in_roll]
+    if 'submitted_exams' not in student:
+        student['submitted_exams'] = {}
+        
+    student['submitted_exams'][exam_id] = {
+        "score_pct": score_pct,
+        "violations": violations,
+        "submitted_at": time.time()
+    }
+    
+    exam = next((e for e in MOCK_EXAMS if e['id'] == exam_id), None)
+    if exam and score_pct >= 40:
+        sub = exam['target_subject']
+        if sub in student['marks']:
+            # For exams, let's bump the marks by 5 points if they pass.
+            student['marks'][sub] = min(100, student['marks'][sub] + 5)
+            
+    return jsonify({"success": True, "message": "Exam submitted successfully."})
 
 @views.route('/api/student/submit_quiz', methods=['POST'])
 def submit_quiz_api():
@@ -185,7 +245,8 @@ def handle_students():
             "password": password,
             "marks": default_marks,
             "submitted_quizzes": {},
-            "submitted_assignments": {}
+            "submitted_assignments": {},
+            "submitted_exams": {}
         }
         
         return jsonify({"success": True, "message": "Student added successfully.", "student": MOCK_STUDENTS[roll_number]})
@@ -322,6 +383,53 @@ def create_assignment():
     }
     MOCK_ASSIGNMENTS.insert(0, new_asg)
     return jsonify({"success": True, "assignment": new_asg})
+
+@views.route('/api/admin/exams', methods=['GET'])
+def get_admin_exams():
+    if not is_admin_logged_in():
+        return jsonify({"success": False, "message": "Unauthorized access."}), 403
+    return jsonify({"success": True, "exams": MOCK_EXAMS})
+
+@views.route('/api/admin/exams/toggle_live', methods=['POST'])
+def toggle_exam_live():
+    if not is_admin_logged_in():
+        return jsonify({"success": False, "message": "Unauthorized access."}), 403
+    data = request.json or {}
+    exam_id = data.get('exam_id')
+    is_live = data.get('is_live', False)
+    
+    exam = next((e for e in MOCK_EXAMS if e['id'] == exam_id), None)
+    if not exam:
+        return jsonify({"success": False, "message": "Exam not found."}), 404
+        
+    exam['is_live'] = is_live
+    return jsonify({"success": True, "exam": exam})
+
+@views.route('/api/admin/exams', methods=['POST'])
+def create_exam():
+    if not is_admin_logged_in():
+        return jsonify({"success": False, "message": "Unauthorized access."}), 403
+    data = request.json or {}
+    title = data.get('title', '').strip()
+    target_class = data.get('target_class', 'All')
+    target_subject = data.get('target_subject', '')
+    duration_minutes = int(data.get('duration_minutes', 60))
+    is_live = data.get('is_live', False)
+    
+    if not title:
+        return jsonify({"success": False, "message": "Title is required."}), 400
+        
+    new_exam = {
+        "id": "e_" + str(int(time.time() * 1000)),
+        "title": title,
+        "target_class": target_class,
+        "target_subject": target_subject,
+        "duration_minutes": duration_minutes,
+        "is_live": is_live,
+        "ts": time.time()
+    }
+    MOCK_EXAMS.insert(0, new_exam)
+    return jsonify({"success": True, "exam": new_exam})
 
 @views.route('/api/admin/analytics', methods=['GET'])
 def get_admin_analytics():

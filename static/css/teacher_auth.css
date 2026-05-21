@@ -861,13 +861,37 @@ footer .logo {
 
 /* Responsive */
 @media (max-width: 768px) {
-    .hero {
-        flex-direction: column;
-        text-align: center;
-        padding-top: 8rem;
+    .nav-links {
+        display: none !important;
     }
-    .hero-title { font-size: 2.5rem; }
-    .hero-desc { margin: 0 auto 2rem; }
-    .hero-ctas { justify-content: center; }
-    .nav-links { display: none; }
+    .photo-side-overlay {
+        display: none !important;
+    }
+    .form-side-container {
+        width: 100% !important;
+        position: relative !important;
+        opacity: 1 !important;
+        transform: none !important;
+        left: 0 !important;
+        padding: 2rem !important;
+    }
+    .sliding-auth-container {
+        flex-direction: column;
+        height: auto;
+        min-height: 500px;
+    }
+    /* Hide Register by default */
+    .register-side {
+        display: none !important;
+    }
+    .login-side {
+        display: flex !important;
+    }
+    /* When 'right-panel-active' is present, show Register and hide Login */
+    .sliding-auth-container.right-panel-active .login-side {
+        display: none !important;
+    }
+    .sliding-auth-container.right-panel-active .register-side {
+        display: flex !important;
+    }
 }

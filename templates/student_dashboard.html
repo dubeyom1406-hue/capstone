@@ -51,6 +51,12 @@
                         <span>My Course</span>
                     </a>
                 </li>
+                <li id="nav-exams">
+                    <a href="#" onclick="switchTab('exams'); return false;">
+                        <i class="fa-solid fa-file-pen"></i>
+                        <span>Exams</span>
+                    </a>
+                </li>
                 <li>
                     <a href="#" onclick="openStudentProfileModal(); return false;">
                         <i class="fa-solid fa-circle-user"></i>
@@ -511,6 +517,56 @@
                 </div><!-- end student-course-workspace-view -->
 
             </div><!-- end course panel -->
+
+            <!--  EXAMS PANEL  -->
+            <div class="dashboard-panel" id="panel-exams">
+                <div class="transcript-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <div class="dashboard-welcome">
+                        <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 700; color: var(--accent); margin: 0;">My Exams</h2>
+                        <p style="margin: 5px 0 0 0; color: #64748b; font-size: 14px;">Formal assessment portal with proctoring.</p>
+                    </div>
+                </div>
+
+                <!-- Active Exam Interface (Hidden initially) -->
+                <div id="active-exam-interface" style="display: none; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                        <div>
+                            <h3 id="active-exam-title" style="margin: 0 0 10px 0; color: #0c4a6e; font-size: 22px;">Exam Title</h3>
+                            <span class="badge" style="background: #fef3c7; color: #d97706; font-size: 14px;"><i class="fa-solid fa-clock"></i> <span id="exam-timer">--:--</span> Remaining</span>
+                        </div>
+                        <div style="text-align: center;">
+                            <video id="proctor-video" autoplay playsinline style="width: 160px; height: 120px; background: #000; border-radius: 8px; border: 3px solid #e2e8f0; object-fit: cover;"></video>
+                            <p style="margin: 5px 0 0 0; font-size: 12px; color: #ef4444; font-weight: 600;"><i class="fa-solid fa-video"></i> Camera Active</p>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 20px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; min-height: 200px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                        <i class="fa-solid fa-file-invoice" style="font-size: 40px; color: #cbd5e1; margin-bottom: 15px;"></i>
+                        <p style="color: #475569; font-weight: 500; margin-bottom: 20px;">This is a dummy exam interface. The real questions would appear here.</p>
+                        <button class="btn-primary" onclick="submitExam()" style="background: #10b981;">Submit Exam</button>
+                    </div>
+                </div>
+
+                <!-- Available Exams List -->
+                <div id="exams-list-container">
+                    <div class="result-card" style="padding: 20px;">
+                        <table class="data-table" style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Exam Title</th>
+                                    <th>Subject</th>
+                                    <th>Duration</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-exams-tbody">
+                                <!-- JS injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div><!-- end exams panel -->
 
         </main>
     </div>
