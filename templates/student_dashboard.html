@@ -290,19 +290,28 @@
                         {% set r_max = r_total * 100 %}
                         {% set r_avg = (r_sum / r_total) | round(1) if r_total > 0 else 0 %}
                         {% set r_fail = namespace(c=0) %}
-                        {% for s,v in student.marks.items() %}{% if v < 33 %}{% set r_fail.c = r_fail.c+1 %}{% endif %}{% endfor %}
-                        {% set r_status = "PASS" if r_avg >= 40 and r_fail.c == 0 else "FAIL" %}
-                        {% set r_badge  = "success" if r_status == "PASS" else "danger" %}
+                        {% set r_graded = namespace(c=0) %}
+                        {% for s,v in student.marks.items() %}
+                            {% if v > 0 %}{% set r_graded.c = r_graded.c + 1 %}{% endif %}
+                            {% if v > 0 and v < 33 %}{% set r_fail.c = r_fail.c+1 %}{% endif %}
+                        {% endfor %}
+                        {% if r_graded.c == 0 %}
+                            {% set r_status = "NOT YET GRADED" %}
+                            {% set r_badge  = "warning" %}
+                        {% else %}
+                            {% set r_status = "PASS" if r_avg >= 40 and r_fail.c == 0 else "FAIL" %}
+                            {% set r_badge  = "success" if r_status == "PASS" else "danger" %}
+                        {% endif %}
 
                         <div class="student-stats-row">
                             <div class="stat-box"><div class="label">Aggregate Obtained</div><div class="value" id="result-stat-aggregate">{{ r_sum }} / {{ r_max }}</div></div>
                             <div class="stat-box"><div class="label">Percentage Average</div><div class="value" id="result-stat-percentage">{{ r_avg }}%</div></div>
-                            <div class="stat-box"><div class="label">Passing Status</div><div class="value {{ r_badge }}" id="result-stat-status">{{ r_status }}</div></div>
+                            <div class="stat-box"><div class="label">Passing Status</div><div class="value {{ r_badge }}" id="result-stat-status" {% if r_badge == 'warning' %}style="color:#d97706;font-size:20px;font-weight:800;"{% endif %}>{{ r_status }}</div></div>
                         </div>
 
                         <div class="content-card-header">
                             <h2>Subject-wise Performance</h2>
-                            <span class="badge {{ r_badge }}" id="result-badge-status">Result: {{ r_status }}</span>
+                            <span class="badge {{ r_badge }}" id="result-badge-status" {% if r_badge == 'warning' %}style="background:#fef3c7;color:#d97706;border:1px solid #fde68a;"{% endif %}>Result: {{ r_status }}</span>
                         </div>
                         <div class="report-card-printable">
                             <div class="report-header">
@@ -317,12 +326,12 @@
                                         <td><strong>{{ subject[:3]|upper }}-{{ loop.index + 100 }}</strong></td>
                                         <td>{{ subject }}</td><td>100</td>
                                         <td class="marks-obtained" data-subject="{{ subject }}"><strong>{{ marks }}</strong></td>
-                                        <td class="marks-status" data-subject="{{ subject }}">{% if marks >= 33 %}<span class="badge success">Pass</span>{% else %}<span class="badge danger">Fail</span>{% endif %}</td>
+                                        <td class="marks-status" data-subject="{{ subject }}">{% if marks == 0 %}<span class="badge warning" style="background:#fef3c7;color:#d97706;border:1px solid #fde68a;">Not Graded</span>{% elif marks >= 33 %}<span class="badge success">Pass</span>{% else %}<span class="badge danger">Fail</span>{% endif %}</td>
                                     </tr>
                                     {% endfor %}
                                     <tr class="total-row">
                                         <td>TOTALS</td><td>--</td><td id="result-total-max">{{ r_max }}</td><td id="result-total-obtained">{{ r_sum }}</td>
-                                        <td><span id="result-total-status" class="badge {{ r_badge }}">{{ r_status }}</span></td>
+                                        <td><span id="result-total-status" class="badge {{ r_badge }}" {% if r_badge == 'warning' %}style="background:#fef3c7;color:#d97706;border:1px solid #fde68a;"{% endif %}>{{ r_status }}</span></td>
                                     </tr>
                                 </tbody>
                             </table>
