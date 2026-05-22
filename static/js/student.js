@@ -856,16 +856,7 @@ function renderAssignmentList(assignments) {
 // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 const QUIZ_QUESTION_BANK = {
-    'Computer Science': [
-        { q: 'Which data structure uses LIFO ordering?',         opts: ['Queue','Stack','Heap','Graph'],    ans: 1 },
-        { q: 'What is the time complexity of binary search?',    opts: ['O(n)','O(log n)','O(nÂ²)','O(1)'], ans: 1 },
-        { q: 'Which keyword is used to define a class in Python?',opts: ['def','class','struct','object'],  ans: 1 },
-        { q: 'What does OOP stand for?',                         opts: ['Object Oriented Programming','Open Oriented Protocol','Only One Program','Object Output Process'], ans: 0 },
-        { q: 'Which is NOT a Python data type?',                 opts: ['list','tuple','char','dict'],       ans: 2 },
-        { q: 'A linked list node contains:',                     opts: ['Only data','Only pointer','Data and pointer','Neither'], ans: 2 },
-        { q: 'Recursion requires a _____ condition to terminate.',opts: ['looping','base','branch','exit'],  ans: 1 },
-        { q: 'What is the output of 2**10 in Python?',           opts: ['20','1024','512','100'],            ans: 1 },
-    ],
+
     'Mathematics': [
         { q: 'What is the derivative of sin(x)?',                opts: ['cos(x)','-cos(x)','tan(x)','-sin(x)'], ans: 0 },
         { q: 'The integral of 1/x is:',                          opts: ['x','ln|x|','1/xÂ²','xÂ²'],           ans: 1 },

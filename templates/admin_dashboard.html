@@ -167,7 +167,7 @@
                     <div class="widget-column">
                         <div class="widget-card">
                             <div class="widget-title">Syllabus Coverage</div>
-                            <div class="progress-subtitle">Computer Science (Class 12-B)</div>
+                            <div class="progress-subtitle">Science (Class 12-B)</div>
                             <div class="progress-track">
                                 <div class="progress-fill" style="width: 75%;"></div>
                             </div>
@@ -197,7 +197,7 @@
                     <div class="widget-column">
                         <div class="widget-card">
                             <div class="widget-title">My Lecture Schedule</div>
-                            <div class="class-subtitle">Physics Lab (Class 12-B)</div>
+                            <div class="class-subtitle">Science Lab (Class 12-B)</div>
                             <div class="class-time">Apr 24 &nbsp;1:00 PM–2:30 PM</div>
                         </div>
                         
@@ -235,7 +235,7 @@
                             <div class="tasks-list">
                                 <div class="task-item" onclick="toggleTask(this)">
                                     <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
-                                    <span>Grade Physics Lab Reports</span>
+                                    <span>Grade Science Lab Reports</span>
                                 </div>
                                 <div class="task-item checked" onclick="toggleTask(this)">
                                     <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
@@ -320,13 +320,7 @@
                             <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Class Average</div>
                         </div>
                     </div>
-                    <div class="student-stat-mini-card" style="background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); border-radius: 16px; padding: 15px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);">
-                        <div class="mini-icon" style="background: rgba(245, 158, 11, 0.08); color: #f59e0b; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px;"><i class="fa-solid fa-trophy"></i></div>
-                        <div>
-                            <div id="stat-student-best" style="font-size: 18px; font-weight: 800; color: #0c4a6e; font-family: 'Outfit', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px;">--</div>
-                            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Top Scorer</div>
-                        </div>
-                    </div>
+
                 </div>
 
                 <div class="crud-card">
@@ -421,7 +415,7 @@
                         <div class="workspace-banner" id="workspace-active-banner">
                             <div class="workspace-title-section">
                                 <h3 id="workspace-active-title">BO CDA 104: Programming & Data Structures</h3>
-                                <p id="workspace-active-meta">Semester II · Computer Science & Data Analytics</p>
+                                <p id="workspace-active-meta">Semester II · Science</p>
                             </div>
                         </div>
                     </div>
@@ -993,51 +987,96 @@
         </div>
     </div>
 
-    <!-- MODAL: CREATE EXAM -->
+    <!-- MODAL: CREATE EXAM (with Question Builder) -->
     <div class="modal-overlay" id="modal-create-exam">
-        <div class="modal-content" style="max-width: 550px;">
+        <div class="modal-content" style="max-width: 650px; max-height: 90vh; overflow-y: auto;">
             <button class="modal-close" onclick="closeCreateExamModal()">&times;</button>
             <div class="portal-card-header">
                 <i class="fa-solid fa-file-signature" style="font-size: 32px; color: #f59e0b; margin-bottom: 12px;"></i>
                 <h3 style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: #0c4a6e; margin: 0 0 5px 0;">Schedule Formal Exam</h3>
-                <p style="font-size: 13px; color: #64748b; margin: 0;">Create an exam with camera and tab-switch monitoring.</p>
+                <p style="font-size: 13px; color: #64748b; margin: 0;">Create an exam with questions, camera and tab-switch monitoring.</p>
             </div>
             <form id="create-exam-form">
-                <div class="form-group">
-                    <label>EXAM TITLE</label>
-                    <input type="text" id="exam-title" required placeholder="e.g., Mid-Term Mathematics">
-                </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                    <div class="form-group">
-                        <label>TARGET CLASS</label>
-                        <select id="exam-target-class">
-                            <option value="All">All Classes</option>
-                            <option value="Class 10-A">Class 10-A</option>
-                            <option value="Class 12-B">Class 12-B</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>TARGET SUBJECT</label>
-                        <select id="exam-target-subject">
-                            <option value="">General</option>
-                            <option value="Mathematics">Mathematics</option>
-                            <option value="Science">Science</option>
-                            <option value="Physics">Physics</option>
-                            <option value="English">English</option>
-                        </select>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">EXAM TITLE</label>
+                    <div class="input-with-icon" style="position: relative;">
+                        <input type="text" id="exam-title" class="form-control" required placeholder="e.g., Mid-Term Mathematics" style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box;">
+                        <i class="fa-solid fa-heading input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #f59e0b;"></i>
                     </div>
                 </div>
-                <div class="form-group">
-                    <label>DURATION (MINUTES)</label>
-                    <input type="number" id="exam-duration" min="15" value="60" required>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div class="form-group">
+                        <label style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">TARGET CLASS</label>
+                        <div class="input-with-icon" style="position: relative;">
+                            <select id="exam-target-class" class="form-control" style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box; cursor: pointer;">
+                                <option value="All">All Classes</option>
+                                <option value="Class 10-A">Class 10-A</option>
+                                <option value="Class 12-B">Class 12-B</option>
+                            </select>
+                            <i class="fa-solid fa-school input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #f59e0b;"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">TARGET SUBJECT</label>
+                        <div class="input-with-icon" style="position: relative;">
+                            <select id="exam-target-subject" class="form-control" style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box; cursor: pointer;">
+                                <option value="">General</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Science">Science</option>
+                                <option value="English">English</option>
+                                <option value="Social Science">Social Science</option>
+                            </select>
+                            <i class="fa-solid fa-book input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #f59e0b;"></i>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-group" style="display:flex; align-items:center; gap: 10px;">
-                    <input type="checkbox" id="exam-is-live" style="width: auto; height: auto;">
-                    <label for="exam-is-live" style="margin: 0;">Make Exam Live Immediately</label>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div class="form-group">
+                        <label style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">DURATION (MINUTES)</label>
+                        <div class="input-with-icon" style="position: relative;">
+                            <input type="number" id="exam-duration" class="form-control" min="15" value="60" required style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box;">
+                            <i class="fa-solid fa-stopwatch input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #f59e0b;"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; letter-spacing: 0.5px;">TOTAL MARKS</label>
+                        <div class="input-with-icon" style="position: relative;">
+                            <input type="number" id="exam-total-marks" class="form-control" min="1" max="500" value="100" required style="padding-left: 48px; width: 100%; height: 46px; border: 1.5px solid rgba(191, 219, 254, 0.8); background: #ffffff; border-radius: 10px; font-weight: 600; outline: none; box-sizing: border-box;">
+                            <i class="fa-solid fa-award input-icon" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #f59e0b;"></i>
+                        </div>
+                    </div>
                 </div>
-                <div style="text-align: right; margin-top: 20px;">
-                    <button type="submit" class="btn-primary">Create Exam</button>
+
+                <!-- Exam Questions Builder Section -->
+                <div class="form-group" id="exam-questions-builder-container" style="margin-top: 5px; margin-bottom: 15px;">
+                    <label style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span style="font-size: 11px; font-weight: 700; color: #475569; letter-spacing: 0.5px;">EXAM QUESTIONS BUILDER</span>
+                        <span style="font-size: 11px; color: #f59e0b; font-weight: bold; display: flex; align-items: center; gap: 5px;">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span id="exam-questions-count-badge">0</span> Questions Added
+                        </span>
+                    </label>
+                    <div id="exam-questions-list-builder" style="max-height: 300px; overflow-y: auto; margin-bottom: 12px; display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1.5px dashed rgba(245, 158, 11, 0.25); border-radius: 14px; background: rgba(245, 158, 11, 0.015);">
+                        <!-- Question blocks added here dynamically -->
+                        <div class="exam-builder-empty-state" style="text-align: center; color: #64748b; padding: 25px; font-size: 12.5px;">
+                            <i class="fa-solid fa-clipboard-question" style="font-size: 24px; margin-bottom: 8px; display: block; color: #fbbf24;"></i>
+                            No questions added yet.<br>Click below to start building your exam!
+                        </div>
+                    </div>
+                    <button type="button" class="btn-glass-primary" onclick="addQuestionToExamBuilder()" style="width: 100%; justify-content: center; font-size: 12.5px; padding: 11px; background: rgba(245, 158, 11, 0.08); border: 1.5px solid rgba(245, 158, 11, 0.2); color: #d97706; box-shadow: none; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 700; transition: all 0.2s ease;">
+                        <i class="fa-solid fa-plus"></i> Add MCQ Question to Exam
+                    </button>
                 </div>
+
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 10px 14px; background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.1); border-radius: 10px;">
+                    <input type="checkbox" id="exam-is-live" style="width: 18px; height: 18px; accent-color: #10b981; cursor: pointer;">
+                    <label for="exam-is-live" style="margin: 0; font-size: 13px; font-weight: 700; color: #334155; cursor: pointer;">Make Exam Live Immediately</label>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block" style="background: linear-gradient(135deg, #f59e0b, #f97316); border: none; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3); margin-top: 5px; width: 100%; height: 46px; border-radius: 12px; color: #ffffff; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span>Create Exam</span> <i class="fa-solid fa-check"></i>
+                </button>
             </form>
         </div>
     </div>

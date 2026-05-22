@@ -415,9 +415,14 @@ def create_exam():
     target_subject = data.get('target_subject', '')
     duration_minutes = int(data.get('duration_minutes', 60))
     is_live = data.get('is_live', False)
+    total_marks = int(data.get('total_marks', 0))
+    questions = data.get('questions', [])
     
     if not title:
         return jsonify({"success": False, "message": "Title is required."}), 400
+    
+    if not questions or len(questions) == 0:
+        return jsonify({"success": False, "message": "At least one question is required."}), 400
         
     new_exam = {
         "id": "e_" + str(int(time.time() * 1000)),
@@ -426,6 +431,8 @@ def create_exam():
         "target_subject": target_subject,
         "duration_minutes": duration_minutes,
         "is_live": is_live,
+        "total_marks": total_marks,
+        "questions": questions,
         "ts": time.time()
     }
     MOCK_EXAMS.insert(0, new_exam)

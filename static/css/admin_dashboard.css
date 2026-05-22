@@ -4669,3 +4669,219 @@ footer .logo {
         opacity: 1;
     }
 }
+
+/* ── Live Session Overlay (Centered Modal) ── */
+.live-session-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.live-session-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.live-session-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(30px);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 28px;
+    padding: 2.5rem 2rem 2rem 2rem;
+    width: 90%;
+    max-width: 520px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(255,255,255,0.3) inset;
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+.live-session-overlay.active .live-session-card {
+    transform: translateY(0) scale(1);
+}
+
+.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ef4444;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.live-pulse-dot {
+    animation: livePulse 1.2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.live-timer {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #0c4a6e;
+    margin: 12px 0;
+    letter-spacing: 2px;
+}
+
+.streaming-waves {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 32px;
+    margin: 16px 0;
+    justify-content: center;
+}
+
+.stream-bar {
+    width: 5px;
+    background: linear-gradient(180deg, #6366f1, #a78bfa);
+    border-radius: 100px;
+    animation: streamBounce 1s ease-in-out infinite;
+}
+
+.stream-bar:nth-child(1) { height: 12px; animation-delay: 0s; }
+.stream-bar:nth-child(2) { height: 20px; animation-delay: 0.15s; }
+.stream-bar:nth-child(3) { height: 28px; animation-delay: 0.3s; }
+.stream-bar:nth-child(4) { height: 18px; animation-delay: 0.45s; }
+.stream-bar:nth-child(5) { height: 14px; animation-delay: 0.6s; }
+
+@keyframes streamBounce {
+    0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+    50% { transform: scaleY(1); opacity: 1; }
+}
+
+.connected-students-panel {
+    background: rgba(99, 102, 241, 0.04);
+    border: 1px solid rgba(99, 102, 241, 0.1);
+    border-radius: 16px;
+    padding: 14px;
+    margin: 16px 0 20px 0;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.connected-students-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.student-join-row {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    animation: fadeInUp 0.3s ease-out;
+}
+
+.student-join-row:last-child {
+    border-bottom: none;
+}
+
+/* ── Exam Builder Styles ── */
+.exam-builder-question-block {
+    background: rgba(245, 158, 11, 0.03);
+    border: 1px solid rgba(245, 158, 11, 0.12);
+    padding: 14px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    animation: slideInLeft 0.25s ease-out;
+}
+
+.exam-builder-question-block .form-control {
+    padding: 8px 12px;
+    font-size: 13px;
+    height: auto;
+    border: 1.5px solid rgba(191, 219, 254, 0.8);
+    background: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    outline: none;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.exam-builder-question-block select.form-control {
+    cursor: pointer;
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-10px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Data Tables ── */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 1rem;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    padding: 1rem;
+    border-bottom: 2px solid rgba(99, 102, 241, 0.15);
+}
+
+.data-table td {
+    padding: 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr {
+    transition: background-color 0.2s;
+}
+
+.data-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.7);
+}

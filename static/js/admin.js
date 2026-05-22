@@ -1,4 +1,4 @@
-﻿/* 
+/* 
 ================================================================
    ACADEMIX - ADMINISTRATOR DASHBOARD SCRIPT
    Interactive dashboard, dynamic Grade chart, and Student CRUD
@@ -603,66 +603,74 @@ async function handleLogout() {
 }
 
 // ================================================================
-//    COMPUTER SCIENCE & DATA ANALYTICS COURSES WORKSPACE
+//    SCIENCE & SOCIAL SCIENCE COURSES WORKSPACE
 // ================================================================
 
 let BO_CDA_COURSES = [
     { 
-        id: 'cda104', 
-        code: 'BO CDA 104', 
-        title: 'Programming and Data Structures with Python', 
-        sem: 'Semester - II', 
+        id: 'math101', 
+        code: 'MATH 101', 
+        title: 'Mathematics', 
+        sem: 'Semester - I', 
         pattern: 'pattern-hex-pink', 
-        students: 4,
-        target_subject: 'Computer Science',
-        target_class: 'Class 12-B',
-        quizzes: [
-            { id: 'q1', title: 'Quiz 1: Python Basics & OOPs Concepts', questions: 10, timeLimit: 15 },
-            { id: 'q2', title: 'Quiz 2: Linked Lists & Binary Trees', questions: 12, timeLimit: 20 }
-        ], 
-        assignments: [
-            { id: 'a1', title: 'Assignment 1: Time Complexity Analysis', deadline: '2026-05-25', totalMarks: 100 }
-        ] 
-    },
-    { 
-        id: 'cda106', 
-        code: 'BO CDA 106', 
-        title: 'Numerical Methods for Data Science', 
-        sem: 'Semester - II', 
-        pattern: 'pattern-circle-purple', 
-        students: 4,
+        students: 35,
         target_subject: 'Mathematics',
-        target_class: 'Class 12-B',
+        target_class: 'Class 10-A',
         quizzes: [
-            { id: 'q3', title: 'Quiz 1: Floating Point & Error Analysis', questions: 8, timeLimit: 12 }
+            { id: 'q1', title: 'Quiz 1: Algebra & Linear Equations', questions: 10, timeLimit: 15 },
+            { id: 'q2', title: 'Quiz 2: Trigonometry Basics', questions: 12, timeLimit: 20 }
         ], 
         assignments: [
-            { id: 'a2', title: 'Assignment 1: Linear Systems & Jacobi Iteration', deadline: '2026-05-28', totalMarks: 100 }
+            { id: 'a1', title: 'Assignment 1: Solve Chapter 5 Exercises', deadline: '2026-05-25', totalMarks: 50 }
         ] 
     },
     { 
-        id: 'cda201', 
-        code: 'BO CDA 201', 
-        title: 'Foundations of Machine Learning', 
-        sem: 'Semester - III', 
-        pattern: 'pattern-grid-blue', 
-        students: 5,
-        target_subject: 'Computer Science',
+        id: 'phys101', 
+        code: 'SCI 101', 
+        title: 'Science', 
+        sem: 'Semester - I', 
+        pattern: 'pattern-circle-purple', 
+        students: 28,
+        target_subject: 'Science',
         target_class: 'Class 12-B',
-        quizzes: [], 
-        assignments: [] 
+        quizzes: [
+            { id: 'q3', title: 'Quiz 1: Kinematics & Laws of Motion', questions: 15, timeLimit: 20 }
+        ], 
+        assignments: [
+            { id: 'a2', title: 'Assignment 1: Lab Report on Friction', deadline: '2026-05-28', totalMarks: 100 }
+        ] 
     },
     { 
-        id: 'cda204', 
-        code: 'BO CDA 204', 
-        title: 'Advanced Data Analytics & Big Data', 
-        sem: 'Semester - III', 
+        id: 'eng101', 
+        code: 'ENG 101', 
+        title: 'English Literature', 
+        sem: 'Semester - I', 
+        pattern: 'pattern-grid-blue', 
+        students: 35,
+        target_subject: 'English',
+        target_class: 'Class 10-A',
+        quizzes: [
+            { id: 'q4', title: 'Quiz 1: Grammar and Vocabulary', questions: 20, timeLimit: 20 }
+        ], 
+        assignments: [
+            { id: 'a3', title: 'Assignment 1: Essay on Shakespeare', deadline: '2026-06-05', totalMarks: 50 }
+        ] 
+    },
+    { 
+        id: 'chem101', 
+        code: 'SOC 101', 
+        title: 'Social Science', 
+        sem: 'Semester - I', 
         pattern: 'pattern-wave-orange', 
-        students: 3,
-        target_subject: 'Computer Science',
+        students: 28,
+        target_subject: 'Social Science',
         target_class: 'Class 12-B',
-        quizzes: [], 
-        assignments: [] 
+        quizzes: [
+            { id: 'q5', title: 'Quiz 1: French Revolution', questions: 15, timeLimit: 15 }
+        ], 
+        assignments: [
+            { id: 'a4', title: 'Assignment 1: Map Pointing Worksheet', deadline: '2026-06-10', totalMarks: 50 }
+        ] 
     }
 ];
 
@@ -670,7 +678,7 @@ let activeCourseId = null;
 let liveSessionInterval = null;
 let liveSessionSeconds = 0;
 
-// Render the grid of Computer Science & Data Analytics courses
+// Render the grid of Science & Social Science courses
 function renderCoursesGrid() {
     const grid = document.getElementById('assigned-courses-grid');
     if (!grid) return;
@@ -718,7 +726,7 @@ function openCourseWorkspace(courseId) {
     const bannerEl = document.getElementById('workspace-active-banner');
     
     if (titleEl) titleEl.textContent = `${course.code}: ${course.title}`;
-    if (metaEl) metaEl.textContent = `${course.sem} Â· Computer Science & Data Analytics`;
+    if (metaEl) metaEl.textContent = `${course.sem} · ${course.target_subject}`;
     if (bannerEl) {
         bannerEl.className = `workspace-banner ${course.pattern}`;
     }
@@ -920,7 +928,7 @@ async function submitCreateQuiz(event) {
                 timeLimit: timeLimit,
                 course_id: course.id,
                 course_code: course.code,
-                target_subject: course.target_subject || 'Computer Science',
+                target_subject: course.target_subject || 'Science',
                 target_class: course.target_class || 'Class 12-B'
             })
         });
@@ -1045,7 +1053,7 @@ async function submitCreateAssignment(event) {
                 totalMarks: marks,
                 course_id: course.id,
                 course_code: course.code,
-                target_subject: course.target_subject || 'Computer Science',
+                target_subject: course.target_subject || 'Science',
                 target_class: course.target_class || 'Class 12-B'
             })
         });
@@ -2255,7 +2263,7 @@ async function submitCreateAnnouncement(event) {
     let targetText = 'All Sections';
     let targetSubjects = [];
     if (targetVal === 'Class 10-A') { targetText = 'Class 10-A'; targetSubjects = ['Mathematics','Science','English','Social Science','Hindi']; }
-    if (targetVal === 'Class 12-B') { targetText = 'Class 12-B'; targetSubjects = ['Physics','Chemistry','Mathematics','English','Computer Science']; }
+    if (targetVal === 'Class 12-B') { targetText = 'Class 12-B'; targetSubjects = ['Science','Social Science','Mathematics','English']; }
     
     const newAnn = {
         id: 'ann_' + Date.now(),
@@ -2301,7 +2309,7 @@ function toggleMobileSidebar() {
 }
 
 // ==========================================
-// EXAMS MODULE
+// EXAMS MODULE (with Question Builder)
 // ==========================================
 
 async function fetchExams() {
@@ -2327,9 +2335,15 @@ function renderExams(exams) {
     }
     
     exams.forEach(ex => {
+        const qCount = (ex.questions && ex.questions.length) ? ex.questions.length : 0;
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td><strong>${ex.title}</strong></td>
+            <td>
+                <strong>${ex.title}</strong>
+                <div style="font-size: 11px; color: #64748b; font-weight: 600; margin-top: 3px;">
+                    <i class="fa-solid fa-circle-question" style="color: #f59e0b;"></i> ${qCount} Questions${ex.total_marks ? ` · ${ex.total_marks} Marks` : ''}
+                </div>
+            </td>
             <td>${ex.target_subject || 'General'}</td>
             <td><span class="badge" style="background:#e0f2fe; color:#0369a1;">${ex.target_class}</span></td>
             <td>${ex.duration_minutes} min</td>
@@ -2396,19 +2410,194 @@ function openCreateExamModal() {
 function closeCreateExamModal() {
     document.getElementById('modal-create-exam').classList.remove('active');
     document.getElementById('create-exam-form').reset();
+    // Clear questions builder
+    const builder = document.getElementById('exam-questions-list-builder');
+    if (builder) {
+        builder.innerHTML = `
+            <div class="exam-builder-empty-state" style="text-align: center; color: #64748b; padding: 25px; font-size: 12.5px;">
+                <i class="fa-solid fa-clipboard-question" style="font-size: 24px; margin-bottom: 8px; display: block; color: #fbbf24;"></i>
+                No questions added yet.<br>Click below to start building your exam!
+            </div>
+        `;
+    }
+    updateExamQuestionsCount();
 }
 
+// --- EXAM QUESTION BUILDER FUNCTIONS ---
+
+function addQuestionToExamBuilder() {
+    const builder = document.getElementById('exam-questions-list-builder');
+    if (!builder) return;
+    
+    // Clear empty state if present
+    const emptyState = builder.querySelector('.exam-builder-empty-state');
+    if (emptyState) emptyState.remove();
+    
+    const index = builder.querySelectorAll('.exam-builder-question-block').length + 1;
+    const uniqueId = 'eq_' + Date.now() + '_' + index;
+    
+    const block = document.createElement('div');
+    block.className = 'exam-builder-question-block';
+    
+    block.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <strong style="font-size: 12.5px; color: #d97706; display: flex; align-items: center; gap: 6px;">
+                <i class="fa-solid fa-clipboard-question"></i> MCQ Question #${index}
+            </strong>
+            <a onclick="removeQuestionFromExamBuilder(this)" style="cursor: pointer; color: #ef4444; font-size: 13px; padding: 2px 4px; border-radius: 6px; transition: all 0.2s;" title="Remove this question">
+                <i class="fa-solid fa-trash-can"></i>
+            </a>
+        </div>
+        <input type="text" class="form-control eq-prompt" placeholder="Type the question (e.g., What is the SI unit of force?)" required>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div style="position: relative;">
+                <span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 800; color: #f59e0b;">A</span>
+                <input type="text" class="form-control eq-opt-a" placeholder="Option A" style="padding-left: 28px;" required>
+            </div>
+            <div style="position: relative;">
+                <span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 800; color: #f59e0b;">B</span>
+                <input type="text" class="form-control eq-opt-b" placeholder="Option B" style="padding-left: 28px;" required>
+            </div>
+            <div style="position: relative;">
+                <span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 800; color: #f59e0b;">C</span>
+                <input type="text" class="form-control eq-opt-c" placeholder="Option C" style="padding-left: 28px;" required>
+            </div>
+            <div style="position: relative;">
+                <span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 800; color: #f59e0b;">D</span>
+                <input type="text" class="form-control eq-opt-d" placeholder="Option D" style="padding-left: 28px;" required>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: 2px;">
+            <span style="font-size: 11px; font-weight: 700; color: #475569;">Correct Answer:</span>
+            <label style="font-size: 12px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 3px; cursor: pointer;">
+                <input type="radio" name="correct_${uniqueId}" value="0" checked style="accent-color: #f59e0b;"> A
+            </label>
+            <label style="font-size: 12px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 3px; cursor: pointer;">
+                <input type="radio" name="correct_${uniqueId}" value="1" style="accent-color: #f59e0b;"> B
+            </label>
+            <label style="font-size: 12px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 3px; cursor: pointer;">
+                <input type="radio" name="correct_${uniqueId}" value="2" style="accent-color: #f59e0b;"> C
+            </label>
+            <label style="font-size: 12px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 3px; cursor: pointer;">
+                <input type="radio" name="correct_${uniqueId}" value="3" style="accent-color: #f59e0b;"> D
+            </label>
+        </div>
+    `;
+    builder.appendChild(block);
+    
+    // Scroll to new question
+    block.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    
+    // Focus on the prompt input
+    const promptInput = block.querySelector('.eq-prompt');
+    if (promptInput) setTimeout(() => promptInput.focus(), 100);
+    
+    updateExamQuestionsCount();
+}
+
+function removeQuestionFromExamBuilder(btn) {
+    const block = btn.closest('.exam-builder-question-block');
+    if (!block) return;
+    
+    block.style.opacity = '0';
+    block.style.transform = 'translateX(-20px)';
+    block.style.transition = 'all 0.25s ease';
+    
+    setTimeout(() => {
+        block.remove();
+        
+        const builder = document.getElementById('exam-questions-list-builder');
+        if (!builder) return;
+        
+        const blocks = builder.querySelectorAll('.exam-builder-question-block');
+        if (blocks.length === 0) {
+            builder.innerHTML = `
+                <div class="exam-builder-empty-state" style="text-align: center; color: #64748b; padding: 25px; font-size: 12.5px;">
+                    <i class="fa-solid fa-clipboard-question" style="font-size: 24px; margin-bottom: 8px; display: block; color: #fbbf24;"></i>
+                    No questions added yet.<br>Click below to start building your exam!
+                </div>
+            `;
+        } else {
+            // Re-index question numbers
+            blocks.forEach((child, idx) => {
+                const label = child.querySelector('strong');
+                if (label) label.innerHTML = `<i class="fa-solid fa-clipboard-question"></i> MCQ Question #${idx + 1}`;
+            });
+        }
+        
+        updateExamQuestionsCount();
+    }, 250);
+}
+
+function updateExamQuestionsCount() {
+    const builder = document.getElementById('exam-questions-list-builder');
+    const badge = document.getElementById('exam-questions-count-badge');
+    if (!badge) return;
+    
+    if (builder) {
+        const count = builder.querySelectorAll('.exam-builder-question-block').length;
+        badge.textContent = count;
+    } else {
+        badge.textContent = '0';
+    }
+}
+
+// --- EXAM FORM SUBMISSION ---
 document.addEventListener('DOMContentLoaded', () => {
     const examForm = document.getElementById('create-exam-form');
     if (examForm) {
         examForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            
+            // Collect questions from builder
+            const builder = document.getElementById('exam-questions-list-builder');
+            const blocks = builder ? builder.querySelectorAll('.exam-builder-question-block') : [];
+            
+            if (blocks.length === 0) {
+                showToast('Please add at least one MCQ question to the exam!', 'error');
+                return;
+            }
+            
+            const questions = [];
+            let hasError = false;
+            
+            blocks.forEach((block, idx) => {
+                const prompt = block.querySelector('.eq-prompt')?.value?.trim();
+                const optA = block.querySelector('.eq-opt-a')?.value?.trim();
+                const optB = block.querySelector('.eq-opt-b')?.value?.trim();
+                const optC = block.querySelector('.eq-opt-c')?.value?.trim();
+                const optD = block.querySelector('.eq-opt-d')?.value?.trim();
+                
+                if (!prompt || !optA || !optB || !optC || !optD) {
+                    showToast(`Question #${idx + 1} is incomplete. Fill all fields.`, 'error');
+                    hasError = true;
+                    return;
+                }
+                
+                // Find selected correct answer radio
+                const radios = block.querySelectorAll('input[type="radio"]');
+                let correctIndex = 0;
+                radios.forEach(r => {
+                    if (r.checked) correctIndex = parseInt(r.value);
+                });
+                
+                questions.push({
+                    prompt: prompt,
+                    options: [optA, optB, optC, optD],
+                    correct: correctIndex
+                });
+            });
+            
+            if (hasError) return;
+            
             const payload = {
                 title: document.getElementById('exam-title').value,
                 target_class: document.getElementById('exam-target-class').value,
                 target_subject: document.getElementById('exam-target-subject').value,
                 duration_minutes: document.getElementById('exam-duration').value,
-                is_live: document.getElementById('exam-is-live').checked
+                total_marks: document.getElementById('exam-total-marks').value,
+                is_live: document.getElementById('exam-is-live').checked,
+                questions: questions
             };
             
             try {
@@ -2419,7 +2608,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 const data = await response.json();
                 if (data.success) {
-                    showToast('Exam created successfully!', 'success');
+                    showToast(`Exam "${payload.title}" created with ${questions.length} questions! 📝`, 'success');
                     closeCreateExamModal();
                     fetchExams();
                 } else {

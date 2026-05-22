@@ -31,7 +31,7 @@ MOCK_TEACHERS = {
 
 AVAILABLE_SUBJECTS = {
     "Class 10-A": ["Mathematics", "Science", "English", "Social Science", "Hindi"],
-    "Class 12-B": ["Physics", "Chemistry", "Mathematics", "English", "Computer Science"]
+    "Class 12-B": ["Science", "Social Science", "Mathematics", "English"]
 }
 
 MOCK_ANNOUNCEMENTS = []
@@ -120,15 +120,56 @@ MOCK_EXAMS = [
         "target_subject": "Mathematics",
         "duration_minutes": 60,
         "is_live": True,
+        "total_marks": 40,
+        "questions": [
+            {
+                "prompt": "What is the value of x in 2x + 6 = 18?",
+                "options": ["4", "6", "8", "12"],
+                "correct": 1
+            },
+            {
+                "prompt": "The sum of angles in a triangle is:",
+                "options": ["90°", "180°", "270°", "360°"],
+                "correct": 1
+            },
+            {
+                "prompt": "Which of these is an irrational number?",
+                "options": ["3/4", "√2", "0.5", "7"],
+                "correct": 1
+            },
+            {
+                "prompt": "What is the derivative of x²?",
+                "options": ["x", "2x", "x²", "2"],
+                "correct": 1
+            }
+        ],
         "ts": time.time()
     },
     {
         "id": "exam_2",
-        "title": "Physics Final",
+        "title": "Science Final",
         "target_class": "Class 12-B",
-        "target_subject": "Physics",
+        "target_subject": "Science",
         "duration_minutes": 120,
         "is_live": False,
+        "total_marks": 60,
+        "questions": [
+            {
+                "prompt": "Newton's first law is also known as:",
+                "options": ["Law of Acceleration", "Law of Inertia", "Law of Reaction", "Law of Gravity"],
+                "correct": 1
+            },
+            {
+                "prompt": "The SI unit of force is:",
+                "options": ["Joule", "Newton", "Pascal", "Watt"],
+                "correct": 1
+            },
+            {
+                "prompt": "Speed of light in vacuum is approximately:",
+                "options": ["3 × 10⁶ m/s", "3 × 10⁸ m/s", "3 × 10¹⁰ m/s", "3 × 10⁴ m/s"],
+                "correct": 1
+            }
+        ],
         "ts": time.time()
     }
 ]
